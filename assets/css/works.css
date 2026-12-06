@@ -203,3 +203,18 @@ ul.about-meta li:first-child { padding-left: 0; border-left: 0; }
 .live { margin: 0 0 40px; }
 .live iframe { display: block; width: 100%; height: calc(100vh - 150px); min-height: 520px; border: 1px solid #333; background: #000; }
 .live-bar { display: flex; justify-content: flex-end; font-size: 11px; margin-top: 8px; }
+
+/* ── Prototype 2.B ─────────────────────────────── */
+/* one gap and one rhythm all the way down */
+.p2-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.p2-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.p2-pair button, .p2-row button { aspect-ratio: 3 / 2; }
+.p2-place { margin-top: 80px; }
+.p2-place .pg-head span { color: var(--mute); }
+.p2-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.p2-grid button { aspect-ratio: 1; }
+.p2-grid button:hover img { opacity: 0.85; }
+@media (max-width: 800px) {
+  .p2-pair, .p2-row { grid-template-columns: 1fr; }
+  .p2-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+}

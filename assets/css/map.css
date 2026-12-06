@@ -376,6 +376,18 @@ a.wm-link:hover .go { color: var(--fg); }
 .wm-row.ghost { color: var(--dim-text); }
 .wm-row.ghost .wm-t, .wm-row.ghost .wm-no { color: var(--dim-text); }
 
+/* a work in parts: the title plays nothing on its own, each letter opens its page */
+.wm-parent { flex: 1; min-width: 0; padding: 12px 10px; }
+.wm-parts { display: flex; align-items: center; gap: 6px; padding-right: 8px; }
+.wm-part {
+  flex: none; display: inline-flex; align-items: baseline; padding: 3px 8px;
+  border: 1px solid #555; font-family: var(--mono); font-weight: 500; font-size: 11px; color: var(--fg); text-decoration: none;
+}
+.wm-part .go { margin-left: 5px; }
+a.wm-part:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+a.wm-part:hover .go { color: var(--bg); }
+.wm-part.off { border-style: dashed; border-color: #333; color: var(--dim-text); cursor: default; }
+
 .wm-foot { display: flex; gap: 20px; font-size: 10px; color: var(--mute); padding-top: 9px; }
 
 /* the checklist sheet: the class overview, line by line */

@@ -11,7 +11,7 @@
   /* ── lightbox for the photographs ─────────────── */
 
   const shots = [...document.querySelectorAll('[data-lb]')].sort((a, b) => a.dataset.lb - b.dataset.lb);
-  const items = shots.map((b) => ({ src: b.querySelector('img').src, caption: b.querySelector('img').alt }));
+  const items = shots.map((b) => ({ src: b.querySelector('img').dataset.full ? new URL(b.querySelector('img').dataset.full, location.href).href : b.querySelector('img').src, caption: b.querySelector('img').alt }));
   shots.forEach((b, i) => { b.onclick = () => window.Lightbox.open(items, i); });
 
   /* ── inner pages ──────────────────────────────── */

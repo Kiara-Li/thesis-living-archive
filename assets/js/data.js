@@ -40,7 +40,7 @@
     meta: {
       author: 'Kiara Li',
       course: 'BFA Communication Design — Thesis 1, Fall 2026',
-      updated: '11.22',
+      updated: '12.02',
     },
     images: { FAIR },
 
@@ -58,6 +58,14 @@
           'w8-proto1b', 'w8-fieldkit', 'w8-poster', 'w8-feather', 'w8-question', 'w8-lookup', 'w8-midway', 'w8-sections', 'w8-figma', 'w8-lookup-site',
           'w9-whatif', 'w9-responses', 'w9-reflection',
         ] },
+      // three parts, each with its own page (a part with no href yet shows greyed out)
+      { id: 'prototype-2', title: 'Prototype 2', kind: 'Parts A–C', date: '11.21', href: 'prototype-2/b/', process: 'w14-stickers', cover: null,
+        parts: [
+          { key: 'A', href: null, process: 'w14-notice' },
+          { key: 'B', href: 'prototype-2/b/', process: 'w14-stickers' },
+          { key: 'C', href: null },
+        ],
+        trail: ['w12-sticker', 'w12-sticker-refs', 'w14-notice', 'w14-notice-refs', 'w14-stickers'] },
     ],
 
     // The Living Archive overview handed out in class: each line as it was
@@ -2351,10 +2359,10 @@ The book takes its inspiration from Helen Keller, who learned the word water by 
               ],
             },
             {
-              id: 'w14-stickers', kind: 'step', icon: 'image', label: 'Prototype 2.b · Stickers',
-              title: 'Prototype 2.b — Stickers (11.16–11.21)',
+              id: 'w14-stickers', kind: 'step', icon: 'image', label: 'Prototype 2.b',
+              title: 'Prototype 2.b',
               images: ['w14/stickers-toggle', 'w14/stickers-labels'],
-              todo: 'Photos of the stickers in place',
+              links: [{ label: 'Prototype 2.B — the work page', url: 'works/prototype-2/b/' }],
             },
             {
               id: 'w14-influences', kind: 'step', icon: 'doc', label: 'What’s Been Influencing My Thesis',
