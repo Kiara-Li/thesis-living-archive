@@ -58,6 +58,8 @@
           'w8-proto1b', 'w8-fieldkit', 'w8-poster', 'w8-feather', 'w8-question', 'w8-lookup', 'w8-midway', 'w8-sections', 'w8-figma', 'w8-lookup-site',
           'w9-whatif', 'w9-responses', 'w9-reflection',
         ] },
+      { id: 'prototype-2a', title: 'Prototype 2.A — NOTICE', kind: 'Chrome extension', date: '11.16', href: 'prototype-2/a/', process: 'w14-notice', cover: 'covers/c-prototype-2a',
+        trail: ['w14-notice', 'w14-notice-refs'] },
       { id: 'prototype-2', title: 'Prototype 2.B — Stickers', kind: 'Stickers', date: '11.21', href: 'prototype-2/b/', process: 'w14-stickers', cover: 'covers/c-prototype-2',
         trail: ['w12-sticker', 'w12-sticker-refs', 'w14-notice', 'w14-notice-refs', 'w14-stickers'] },
       { id: 'prototype-2c', title: 'Prototype 2.C — Pull to Refresh', final: true, kind: 'Paper', date: '12.05', href: 'prototype-2/c/', process: 'w14-stickers', cover: 'covers/c-prototype-2c',
@@ -2265,6 +2267,7 @@ Assuming Week One is completed as planned.`,
               id: 'w14-notice', kind: 'step', icon: 'page', label: 'Prototype 2.a · NOTICE',
               title: 'Prototype 2.a — NOTICE (11.16–11.21)',
               images: ['w14/notice-figma', 'w14/notice-screen-1'],
+              links: [{ label: 'Prototype 2.A — the work page', url: 'works/prototype-2/a/' }],
               children: [
                 {
                   id: 'w14-notice-refs', kind: 'step', icon: 'image', label: 'References',
