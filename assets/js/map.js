@@ -1459,7 +1459,7 @@
 
   /* ── sound toggle ───────────────────────────────── */
 
-  const paintSound = () => { soundBtn.textContent = `SOUND ${SND.on ? 'ON' : 'OFF'}`; };
+  const paintSound = () => { soundBtn.textContent = `Sound ${SND.on ? 'on' : 'off'}`; };
   soundBtn.onclick = () => { SND.toggle(); paintSound(); };
   paintSound();
 

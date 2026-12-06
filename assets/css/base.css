@@ -57,15 +57,14 @@ img { display: block; max-width: 100%; }
   padding: 7px 16px 6px;
   font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
   text-decoration: none;
-  text-transform: uppercase;
 }
 .tabs a + a { border-left: 1.5px solid var(--line); }
 .tabs a[aria-current='page'] { background: var(--fg); color: var(--bg); }
 .tabs a:not([aria-current='page']):hover { background: #1a1a1a; }
 
-.sound-toggle { font-size: 10px; color: var(--mute); letter-spacing: 0.06em; }
+.sound-toggle { font-size: 10px; color: var(--mute); letter-spacing: 0.02em; }
 .sound-toggle:hover { color: var(--fg); }
 
 /* registration marks, like a print sheet */
