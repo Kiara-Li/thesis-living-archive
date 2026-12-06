@@ -1037,12 +1037,7 @@
             <button type="button" class="wm-tick wk-tick" aria-pressed="false" aria-label="Play the process of ${esc(w.title)}">
               <span class="wm-box">[ ]</span><span class="wm-no">${pad2(i + 1)}</span>
             </button>
-            ${w.parts ? `
-            <span class="wm-t wm-parent">${esc(w.title)}</span>
-            <span class="wm-parts">${w.parts.map((p) => p.href
-              ? `<a class="wm-part wm-link" href="works/${esc(p.href)}">${esc(p.key)}<i class="go">↗</i></a>`
-              : `<span class="wm-part off" title="Not up yet">${esc(p.key)}</span>`).join('')}</span>`
-            : `<a class="wm-t wm-link" href="works/${esc(w.href)}">${esc(w.title)}<i class="go">↗</i></a>`}
+            <a class="wm-t wm-link" href="works/${esc(w.href)}">${esc(w.title)}<i class="go">↗</i></a>
           </li>`).join('')}
         <li class="wm-row wk-row ghost">
           <span class="wm-tick wk-tick"><span class="wm-box">[ ]</span><span class="wm-no">${pad2(works.length + 1)}</span></span>

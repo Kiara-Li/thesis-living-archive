@@ -58,13 +58,7 @@
           'w8-proto1b', 'w8-fieldkit', 'w8-poster', 'w8-feather', 'w8-question', 'w8-lookup', 'w8-midway', 'w8-sections', 'w8-figma', 'w8-lookup-site',
           'w9-whatif', 'w9-responses', 'w9-reflection',
         ] },
-      // three parts, each with its own page (a part with no href yet shows greyed out)
-      { id: 'prototype-2', title: 'Prototype 2', kind: 'Parts A–C', date: '11.21', href: 'prototype-2/b/', process: 'w14-stickers', cover: null,
-        parts: [
-          { key: 'A', href: null, process: 'w14-notice' },
-          { key: 'B', href: 'prototype-2/b/', process: 'w14-stickers' },
-          { key: 'C', href: null },
-        ],
+      { id: 'prototype-2', title: 'Prototype 2.B — Stickers', kind: 'Stickers', date: '11.21', href: 'prototype-2/b/', process: 'w14-stickers', cover: null,
         trail: ['w12-sticker', 'w12-sticker-refs', 'w14-notice', 'w14-notice-refs', 'w14-stickers'] },
     ],
 
