@@ -40,7 +40,7 @@
     meta: {
       author: 'Kiara Li',
       course: 'BFA Communication Design — Thesis 1, Fall 2026',
-      updated: '12.02',
+      updated: '12.06',
     },
     images: { FAIR },
 
@@ -59,6 +59,8 @@
           'w9-whatif', 'w9-responses', 'w9-reflection',
         ] },
       { id: 'prototype-2', title: 'Prototype 2.B — Stickers', kind: 'Stickers', date: '11.21', href: 'prototype-2/b/', process: 'w14-stickers', cover: null,
+        trail: ['w12-sticker', 'w12-sticker-refs', 'w14-notice', 'w14-notice-refs', 'w14-stickers'] },
+      { id: 'prototype-2c', title: 'Prototype 2.C — Pull to Refresh (Final)', kind: 'Paper', date: '12.05', href: 'prototype-2/c/', process: 'w14-stickers', cover: null,
         trail: ['w12-sticker', 'w12-sticker-refs', 'w14-notice', 'w14-notice-refs', 'w14-stickers'] },
     ],
 

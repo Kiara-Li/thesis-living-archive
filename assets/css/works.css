@@ -219,3 +219,28 @@ ul.about-meta li:first-child { padding-left: 0; border-left: 0; }
   .p2-pair, .p2-row { grid-template-columns: 1fr; }
   .p2-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
 }
+
+/* Prototype 2.C — final */
+.w-title h1 .final { display: inline-block; vertical-align: middle; font-family: var(--mono); font-weight: 500; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; border: 1px solid var(--fg); padding: 3px 8px; margin-left: 10px; position: relative; top: -3px; }
+.p2c-hero button { display: block; width: 100%; aspect-ratio: 3 / 2; }
+.p2c-pair { margin-top: 10px; }
+.p2c-pages { display: grid; grid-template-columns: 3fr 4fr; gap: 10px; margin-top: 14px; align-items: start; }
+.p2c-v iframe { pointer-events: none; }
+.p2c-side { display: grid; gap: 10px; }
+.p2c-side button { aspect-ratio: 3 / 2; }
+.p2c-objs { margin-top: 80px; }
+.p2c-obj { display: grid; grid-template-columns: 28px 1.6fr 1fr 1fr; gap: 10px; align-items: start; padding: 14px 0; border-bottom: 1px solid #222; }
+.p2c-obj .no { font-size: 11px; color: var(--mute); }
+.p2c-obj .ph { aspect-ratio: 3 / 2; }
+.work .p2c-obj button img { height: auto; display: block; }
+.work .p2c-obj .ph img { height: 100%; }
+.p2c-print { margin-top: 80px; }
+.p2c-print button { display: block; width: 100%; background: #fff; margin-top: 14px; }
+.work .p2c-print button img { height: auto; display: block; }
+@media (max-width: 800px) {
+  .p2c-pages { grid-template-columns: 1fr; }
+  .p2c-pages .v-frame { max-width: 360px; }
+  .p2c-obj { grid-template-columns: 1fr 1fr; }
+  .p2c-obj .no { grid-column: 1 / -1; }
+  .p2c-obj .ph { grid-column: 1 / -1; }
+}
