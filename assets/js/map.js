@@ -1030,7 +1030,7 @@
   function renderMenu() {
     const works = A.works || [];
     menu.innerHTML = `
-      <div class="wm-head"><span>WORKS<i>${works.length}</i></span><button type="button" class="wm-close">× CLOSE</button></div>
+      <div class="wm-head"><button type="button" class="wm-close" aria-label="Close">×</button></div>
       <ol class="wm-list">
         ${works.map((w, i) => `
           <li class="wm-row wk-row" data-tour="work:${esc(w.id)}" data-w="${esc(w.id)}">
@@ -1074,7 +1074,7 @@
     const groups = A.checklist || [];
     const total = groups.reduce((n, g) => n + g.items.length, 0);
     check.innerHTML = `
-      <div class="wm-head"><span>CHECKLIST<i>${total}</i></span><button type="button" class="wm-close">× CLOSE</button></div>
+      <div class="wm-head"><button type="button" class="wm-close" aria-label="Close">×</button></div>
       <ol class="wm-list">
         ${groups.map((g, gi) => `
           <li class="ck-group"><span>${esc(g.week)}</span><span>${esc(g.title)}</span></li>
@@ -1208,7 +1208,7 @@
   }
 
   const sheets = { works: menu, checklist: check };
-  const TABS = { process: processTab, works: worksTab, checklist: checkTab };
+  const TABS = { works: worksTab, checklist: checkTab };
   const openSheetName = () => Object.keys(sheets).find((k) => sheets[k].classList.contains('open')) || null;
 
   function paintTabs(which) {
@@ -1254,7 +1254,7 @@
       if (openSheetName() === which) closeSheets(); else openSheet(which);
     });
   });
-  processTab.addEventListener('click', (e) => {
+  if (processTab) processTab.addEventListener('click', (e) => {
     if (!openSheetName()) return;
     e.preventDefault();
     closeSheets();
