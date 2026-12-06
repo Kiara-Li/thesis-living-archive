@@ -376,6 +376,12 @@ a.wm-link:hover .go { color: var(--fg); }
 .wm-row.ghost { color: var(--dim-text); }
 .wm-row.ghost .wm-t, .wm-row.ghost .wm-no { color: var(--dim-text); }
 
+/* hover a work: a photo of it opens below the row */
+.wk-row { flex-wrap: wrap; }
+.wm-peek { flex: 0 0 100%; display: block; max-height: 0; overflow: hidden; transition: max-height 0.4s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.wm-peek img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin: 0 0 12px; }
+@media (hover: hover) { .wk-row:hover .wm-peek { max-height: 300px; } }
+
 .wm-foot { display: flex; gap: 20px; font-size: 10px; color: var(--mute); padding-top: 9px; }
 
 /* the checklist sheet: the class overview, line by line */

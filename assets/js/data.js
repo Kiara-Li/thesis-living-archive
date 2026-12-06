@@ -48,9 +48,9 @@
     // `trail`: the process nodes that belong to it, in the order they play
     // when the work is ticked in the menu (their branches open one by one).
     works: [
-      { id: '256', title: 'Installation Heights of Street Furniture and Observed Pigeon Use, New York City', kind: 'Printed book', date: '09.25', href: '256/', process: 'w4-256', cover: null,
+      { id: '256', title: 'Installation Heights of Street Furniture and Observed Pigeon Use, New York City', kind: 'Printed book', date: '09.25', href: '256/', process: 'w4-256', cover: 'covers/c-256',
         trail: ['w1-images', 'w3-proto', 'w4-256'] },
-      { id: 'prototype-1', title: 'Prototype 1 — Look Up', kind: 'Iterations 01–05', date: '10.23', href: 'prototype-1/', process: 'w8-lookup-site', cover: null,
+      { id: 'prototype-1', title: 'Prototype 1 — Look Up', kind: 'Iterations 01–05', date: '10.23', href: 'prototype-1/', process: 'w8-lookup-site', cover: 'covers/c-prototype-1',
         trail: [
           'w5-oyster', 'w5-rooftop', 'w5-posters',
           'w5-trace-p1', 'w5-trace-responses', 'w5-trace-feedback', 'w5-trace-reading', 'w5-trace-show', 'w5-trace-refs',
@@ -58,9 +58,9 @@
           'w8-proto1b', 'w8-fieldkit', 'w8-poster', 'w8-feather', 'w8-question', 'w8-lookup', 'w8-midway', 'w8-sections', 'w8-figma', 'w8-lookup-site',
           'w9-whatif', 'w9-responses', 'w9-reflection',
         ] },
-      { id: 'prototype-2', title: 'Prototype 2.B — Stickers', kind: 'Stickers', date: '11.21', href: 'prototype-2/b/', process: 'w14-stickers', cover: null,
+      { id: 'prototype-2', title: 'Prototype 2.B — Stickers', kind: 'Stickers', date: '11.21', href: 'prototype-2/b/', process: 'w14-stickers', cover: 'covers/c-prototype-2',
         trail: ['w12-sticker', 'w12-sticker-refs', 'w14-notice', 'w14-notice-refs', 'w14-stickers'] },
-      { id: 'prototype-2c', title: 'Prototype 2.C — Pull to Refresh (Final)', kind: 'Paper', date: '12.05', href: 'prototype-2/c/', process: 'w14-stickers', cover: null,
+      { id: 'prototype-2c', title: 'Prototype 2.C — Pull to Refresh (Final)', kind: 'Paper', date: '12.05', href: 'prototype-2/c/', process: 'w14-stickers', cover: 'covers/c-prototype-2c',
         trail: ['w12-sticker', 'w12-sticker-refs', 'w14-notice', 'w14-notice-refs', 'w14-stickers'] },
     ],
 

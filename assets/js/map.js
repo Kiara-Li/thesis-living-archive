@@ -1038,6 +1038,7 @@
               <span class="wm-box">[ ]</span><span class="wm-no">${pad2(i + 1)}</span>
             </button>
             <a class="wm-t wm-link" href="works/${esc(w.href)}">${esc(w.title)}<i class="go">↗</i></a>
+            ${w.cover ? `<a class="wm-peek" href="works/${esc(w.href)}" tabindex="-1" aria-hidden="true"><img src="${full(w.cover)}" alt="" loading="lazy"></a>` : ''}
           </li>`).join('')}
         <li class="wm-row wk-row ghost">
           <span class="wm-tick wk-tick"><span class="wm-box">[ ]</span><span class="wm-no">${pad2(works.length + 1)}</span></span>
