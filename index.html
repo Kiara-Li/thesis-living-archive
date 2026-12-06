@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/base.css?v=7">
-  <link rel="stylesheet" href="assets/css/map.css?v=30">
+  <link rel="stylesheet" href="assets/css/map.css?v=31">
 </head>
 <body>
   <header class="site-header">
@@ -22,6 +22,7 @@
       <div class="tabs">
         <a href="works/" id="tab-works">Works</a>
         <a href="#checklist" id="tab-check">Checklist</a>
+        <a href="#play" id="tab-play">Play</a>
       </div>
       <button class="sound-toggle" id="sound" type="button">SOUND ON</button>
     </nav>
@@ -42,6 +43,7 @@
       <g id="g-edges"></g>
       <g id="g-links"></g>
       <g id="g-nodes"></g>
+      <g id="g-themes" class="themes"></g>
     </g>
   </svg>
 
@@ -56,11 +58,12 @@
   <aside class="panel right" id="panel" aria-label="Step details"></aside>
   <aside class="works-menu" id="works-menu" aria-label="Works"></aside>
   <aside class="works-menu check-menu" id="check-menu" aria-label="Checklist"></aside>
+  <aside class="works-menu check-menu play-menu" id="play-menu" aria-label="Play"></aside>
   <div class="juxta" id="juxta" role="dialog" aria-label="Connection"></div>
 
   <div class="legend">
     <i>◯</i> week &nbsp; <i>▭</i> step &nbsp; <i>⧈</i> work ↗ &nbsp; <i>┈</i> upcoming<br>
-    hover to preview · click to open · drag one node onto another to connect
+    hover to preview · click to open<span id="legend-play"></span>
   </div>
   <div class="controls">
     <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
@@ -68,9 +71,9 @@
     <button type="button" id="zoom-fit" class="fit">FIT</button>
   </div>
 
-  <script src="assets/js/data.js?v=53"></script>
-  <script src="assets/js/sound.js?v=9"></script>
+  <script src="assets/js/data.js?v=54"></script>
+  <script src="assets/js/sound.js?v=10"></script>
   <script src="assets/js/lightbox.js?v=7"></script>
-  <script src="assets/js/map.js?v=32"></script>
+  <script src="assets/js/map.js?v=33"></script>
 </body>
 </html>

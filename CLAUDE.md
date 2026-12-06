@@ -25,6 +25,7 @@ Kiara will say something like "add week 6" or "add my research activity notes". 
    - Kiara's own writing (captions, reflections) goes in as she wrote it. Don't rewrite it or make it sound polished/AI-like.
    - Anything still missing → a `todo: '…'` string, which shows as a dashed "TO ADD" box. Remove the `todo` once the material is in.
    - Update `meta.updated` to today's date (MM.DD).
+   - Add the new week to `themes.weeks` in `data.js` (PLAY → Themes): a few words for what the week was about, taken from Kiara's own node titles or text. Reuse an existing word when it's the same theme, so the thread continues; add a `related` pair only when one theme clearly led to another.
 5. **Images** — only web copies go in the repo, under `assets/img/<folder>/full/` and `/thumb/`.
    - If they're already there, reference them as `'<folder>/<file-without-.jpg>'`.
    - If Kiara only has raw photos, she runs `python3 scripts/add_images.py <folder> <name>` **locally** and pushes. Never commit raw originals (phone photos, scans, PDFs) — they bloat git history forever.
@@ -42,6 +43,7 @@ The visual design and interaction (`assets/css/*`, `assets/js/map.js`, `sound.js
 - References: the Dropbox "Smart Workspace" file-tree poster (boxed folder nodes, dotted leader notes, grey inactive nodes, "…" pills) and the "Achievement" chapter map (circled numbered nodes, dashed arrows, pill tags).
 - Map behaviour: branches grow and stay; the current step and its path stay bright, everything else dims (still clickable, but no hover preview); hover shows an orbit of images; leaves open a side panel; works open real pages; visitor-made connections are never saved; every click plays a music-box note.
 - The `+N` pill opens everything behind a node, one node per beat, and only that branch stays lit (the node's own box is what opens its panel). Ticking a work, or a line of the checklist, lights only that thread.
+- PLAY tab: games that work only while ticked. Connect = drag one node onto another (off by default, so dragging a node just pans). Themes = the whole map opens and dims, and the week themes from `themes` in `data.js` are drawn to the left of the line.
 - The orbit only turns when there are images: none and it doesn't appear, one and the same image goes round six times.
 
 ## Preview

@@ -116,6 +116,10 @@ window.MusicBox = (() => {
     // two nodes joined by the visitor
     chord(a, b) { this.node(a, 0, 0.8); this.node(b, 0.06, 0.8); tine(hz(midiForStep(stepFor(a) + stepFor(b) + 5)), 0.14, 0.5); },
     low() { tine(hz(BASE - 12), 0, 0.35); },
+    // the lights go down: one deep tine
+    dark() { tine(hz(BASE - 24), 0, 0.7); tine(hz(BASE - 17), 0.05, 0.3); },
+    // a thumb run across the whole comb, low to high: everything opens at once
+    sweep() { for (let k = 0; k < 15; k++) tine(hz(midiForStep(k) - 12), 0.18 + k * 0.022, 0.32 + k * 0.012); },
     // between weeks while a work plays out: ka-tak
     rail() { clack(0, 0.9); clack(0.12, 0.65); },
   };

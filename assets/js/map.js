@@ -8,7 +8,9 @@
   - only the current step and its path stay bright; everything else dims
     (dimmed nodes still open on click, they just don't preview on hover)
   - leaf steps slide out a panel; works open their own page
-  - drag one node onto another to make your own (unsaved) connection
+  - PLAY tab: games that only work while ticked. Connect: drag one node
+    onto another to make your own (unsaved) connection. Themes: the whole
+    map opens and goes dark, and only what each week was about stays lit
   - the WORKS tab drops a menu; ticking a work plays its process out on the
     map, one node per beat, like a music box running through a song
 */
@@ -37,6 +39,10 @@
   const worksTab = $('#tab-works');
   const checkTab = $('#tab-check');
   const processTab = $('#tab-process');
+  const playTab = $('#tab-play');
+  const playMenu = $('#play-menu');
+  const gThemes = $('#g-themes');
+  const legendPlay = $('#legend-play');
 
   const IMG = 'assets/img/';
   const thumb = (p) => { const [dir, f] = p.split('/'); return `${IMG}${dir}/thumb/${f}.jpg`; };
@@ -141,6 +147,7 @@
     panelNode: null,
     noteNo: 0,
     noteFor: null,
+    play: { connect: false, themes: false },
   };
   let visible = [];
 
@@ -410,6 +417,7 @@
   /* ── focus / dimming ────────────────────────────── */
 
   function activeSet() {
+    if (S.play.themes) return new Set();
     const f = byId.get(S.focus);
     const lit = litAll();
     // at the root with works ticked: only their threads stay bright
@@ -512,6 +520,7 @@
   }
 
   function frameFocus(instant) {
+    if (S.play.themes && thItems.length) { themeCam(); return; }
     const f = byId.get(S.focus);
     const lit = litAll();
     if (f === root && lit.size) { fitTo([...lit].map((id) => byId.get(id)), instant, 0.32); return; }
@@ -547,6 +556,7 @@
     world.setAttribute('transform', `translate(${S.cam.x.toFixed(2)},${S.cam.y.toFixed(2)}) scale(${S.cam.k.toFixed(4)})`);
     drawEdges(active);
     drawLinks();
+    drawThemes();
     drawLeader();
     placeOrbit();
     if (moving) kick();
@@ -674,7 +684,7 @@
   /* ── side note (footnote) ───────────────────────── */
 
   function showNote(n) {
-    if (openSheetName()) { hideNote(); return; }
+    if (openSheetName() || S.play.themes) { hideNote(); return; }
     const text = n === root ? A.root.text : n.text;
     if (!text && !n.date) { hideNote(); return; }
     S.noteNo += 1;
@@ -897,7 +907,7 @@
     if (!drag.moved && Math.hypot(dx, dy) < 6) return;
     if (!drag.moved) { drag.moved = true; hideOrbit(); }
 
-    if (drag.node && drag.node.kind !== 'future') {
+    if (drag.node && drag.node.kind !== 'future' && S.play.connect) {
       const c = center(drag.node); const p = toScreen(c.x, c.y);
       dragLine.setAttribute('d', `M${p.x},${p.y}L${e.clientX},${e.clientY}`);
       dragDot.style.display = '';
@@ -1207,8 +1217,194 @@
     })();
   }
 
-  const sheets = { works: menu, checklist: check };
-  const TABS = { works: worksTab, checklist: checkTab };
+  /* ── play: games that only work while ticked ───── */
+
+  const GAMES = [
+    { key: 'connect', title: 'Connect',
+      text: 'Drag any box onto another box to draw a line between them. Click the ↔ tag on the line to see the two side by side, with room for your notes. The lines are not saved.' },
+    { key: 'themes', title: 'Themes',
+      text: 'The whole map opens at once and goes dark. What stays lit is what each week was about, so you can follow how the thesis moved through the semester. A line joins a theme to the next week it came back, and a dotted line to what it led to.' },
+  ];
+
+  function renderPlay() {
+    playMenu.innerHTML = `
+      <div class="wm-head"><button type="button" class="wm-close" aria-label="Close">×</button></div>
+      <ol class="wm-list">
+        ${GAMES.map((g) => `
+          <li class="wm-row ck-row pl-row" data-game="${g.key}">
+            <button type="button" class="wm-tick" aria-pressed="false">
+              <span class="wm-box">[ ]</span>
+              <span class="pl-body"><span class="wm-t pl-t">${esc(g.title)}</span><span class="ck-t pl-d">${esc(g.text)}</span></span>
+            </button>
+          </li>`).join('')}
+      </ol>
+      <div class="wm-foot"><span>[●] on</span><span>[ ] off</span></div>`;
+    playMenu.querySelector('.wm-close').onclick = () => closeSheets();
+    playMenu.querySelectorAll('.pl-row').forEach((row) => {
+      row.querySelector('.wm-tick').onclick = () => setGame(row.dataset.game, !S.play[row.dataset.game]);
+    });
+  }
+
+  function paintPlay() {
+    playMenu.querySelectorAll('.pl-row').forEach((row) => {
+      const on = S.play[row.dataset.game];
+      row.classList.toggle('on', on);
+      row.querySelector('.wm-tick').setAttribute('aria-pressed', String(on));
+      row.querySelector('.wm-box').textContent = on ? '[●]' : '[ ]';
+    });
+    const hints = [];
+    if (S.play.connect) hints.push('drag one box onto another to connect');
+    if (S.play.themes) hints.push('hover a theme to follow it');
+    legendPlay.textContent = hints.length ? ` · ${hints.join(' · ')}` : '';
+    playTab.classList.toggle('playing', S.play.connect || S.play.themes);
+  }
+
+  function setGame(key, on) {
+    S.play[key] = on;
+    if (key === 'connect') { if (on) SND.chord({ depth: 1, index: 0 }, { depth: 2, index: 3 }); else SND.low(); }
+    if (key === 'themes') { if (on) themesOn(); else themesOff(); }
+    paintPlay();
+  }
+
+  // Themes: everything opens in one go, the lights go down, and only the
+  // words for what each week was about stay lit, threaded week to week
+  const TH = A.themes || { weeks: {}, related: [] };
+  const TH_FONT = '500 12px "IBM Plex Mono"';
+  const TH_COL = -92;   // right edge of the theme column, left of the line
+  const TH_GAP = 30;    // between the themes of one week
+  let thItems = [];     // { wk, label, i, n, w, g }
+  let thArcs = [];      // { a, b, rel, path }
+  let thBefore = null;  // what was open before
+
+  function buildThemes() {
+    gThemes.innerHTML = '';
+    thItems = []; thArcs = [];
+    const arcsG = el('g', { class: 'th-arcs' }, gThemes);
+    const branchG = el('g', { class: 'th-branches' }, gThemes);
+    const pillG = el('g', { class: 'th-pills' }, gThemes);
+    weeks.forEach((wk, wi) => {
+      const list = TH.weeks[wk.id] || [];
+      list.forEach((label, i) => {
+        const w = tw(label, TH_FONT) + 22;
+        const g = el('g', { class: 'th', 'data-t': label }, pillG);
+        el('rect', { x: -w, y: -11, width: w, height: 22, rx: 11 }, g);
+        el('text', { x: -w / 2, y: 0.5, 'text-anchor': 'middle' }, g).textContent = label;
+        const br = el('path', { class: 'th-br', 'data-t': label }, branchG);
+        const it = { wk, wi, label, i, n: list.length, w, g, br };
+        g.addEventListener('pointerenter', () => hiTheme(label));
+        g.addEventListener('pointerleave', () => hiTheme(null));
+        thItems.push(it);
+      });
+    });
+    // the same word in a later week: one thread
+    const byLabel = new Map();
+    thItems.forEach((it) => { if (!byLabel.has(it.label)) byLabel.set(it.label, []); byLabel.get(it.label).push(it); });
+    for (const list of byLabel.values()) {
+      for (let k = 1; k < list.length; k++) thArcs.push({ a: list[k - 1], b: list[k], rel: false });
+    }
+    // one theme leading to another: from its latest showing up to where the other begins
+    (TH.related || []).forEach(([from, to]) => {
+      const b = (byLabel.get(to) || [])[0];
+      if (!b) return;
+      const a = (byLabel.get(from) || []).filter((x) => x.wi <= b.wi).pop();
+      if (a && a !== b) thArcs.push({ a, b, rel: true });
+    });
+    thArcs.forEach((r) => {
+      r.path = el('path', { class: r.rel ? 'th-arc rel' : 'th-arc', 'data-t': r.a.label, 'data-u': r.b.label }, arcsG);
+    });
+  }
+
+  const thPos = (it, useT) => {
+    const p = useT ? it.wk.t : it.wk.p;
+    return { x: TH_COL, y: p.y + (it.i - (it.n - 1) / 2) * TH_GAP };
+  };
+  const thBulge = (ya, yb) => 26 + Math.min(300, Math.abs(yb - ya) * 0.09);
+
+  function drawThemes() {
+    if (!S.play.themes || !thItems.length) return;
+    for (const it of thItems) {
+      const q = thPos(it);
+      it.g.setAttribute('transform', `translate(${q.x},${q.y})`);
+      // from the station, out to the left at 45°, then straight into the word
+      const sx = it.wk.p.x - 26; const sy = it.wk.p.y;
+      const dy = Math.abs(q.y - sy);
+      it.br.setAttribute('d', dy < 0.5 ? `M${sx},${sy}H${q.x}` : `M${sx},${sy}L${sx - dy},${q.y}H${q.x}`);
+    }
+    for (const r of thArcs) {
+      const a = thPos(r.a); const b = thPos(r.b);
+      const xa = a.x - r.a.w; const xb = b.x - r.b.w;
+      const c = Math.min(xa, xb) - thBulge(a.y, b.y) * (r.rel ? 1.5 : 1);
+      r.path.setAttribute('d', `M${xa},${a.y}C${c},${a.y} ${c},${b.y} ${xb},${b.y}`);
+    }
+  }
+
+  function hiTheme(label) {
+    gThemes.classList.toggle('hover', !!label);
+    gThemes.querySelectorAll('[data-t]').forEach((e) => {
+      e.classList.toggle('hl', !!label && (e.dataset.t === label || e.dataset.u === label));
+    });
+    if (label) {
+      const it = thItems.find((x) => x.label === label);
+      if (it) SND.node({ depth: 1, index: thItems.indexOf(it) % 7 }, 0, 0.35);
+    }
+  }
+
+  function themeCam() {
+    let minX = Infinity;
+    for (const it of thItems) minX = Math.min(minX, TH_COL - it.w);
+    for (const r of thArcs) {
+      const a = thPos(r.a, true); const b = thPos(r.b, true);
+      const c = Math.min(TH_COL - r.a.w, TH_COL - r.b.w) - thBulge(a.y, b.y) * (r.rel ? 1.5 : 1);
+      minX = Math.min(minX, Math.min(TH_COL - r.a.w, TH_COL - r.b.w) + (c - Math.min(TH_COL - r.a.w, TH_COL - r.b.w)) * 0.75);
+    }
+    const v = viewport();
+    const k = innerWidth < 640 ? 0.55 : 0.85;
+    S.camT = { k, x: v.l + 16 - minX * k, y: v.t + 40 - (weeks[0].t.y - 30) * k };
+  }
+
+  function themesOn() {
+    finishTours();
+    dropBloom();
+    closePanel(false);
+    hideNote();
+    thBefore = { expanded: new Set(S.expanded), focus: S.focus };
+    SND.dark();
+    document.body.classList.add('themes-dark');
+    // a beat of dark, then everything opens at once
+    setTimeout(() => {
+      if (!S.play.themes) return;
+      for (const n of byId.values()) if (n.children.length && n.kind !== 'future') S.expanded.add(n.id);
+      S.focus = 'root';
+      setHash(root);
+      layout();
+      updateClasses();
+      SND.sweep();
+      buildThemes();
+      themeCam();
+      drawThemes();
+      requestAnimationFrame(() => gThemes.classList.add('on'));
+      kick();
+    }, 260);
+  }
+
+  function themesOff() {
+    gThemes.classList.remove('on', 'hover');
+    document.body.classList.remove('themes-dark');
+    SND.low();
+    setTimeout(() => { if (!S.play.themes) { gThemes.innerHTML = ''; thItems = []; thArcs = []; } }, 400);
+    if (thBefore) {
+      S.expanded = thBefore.expanded;
+      S.focus = byId.has(thBefore.focus) ? thBefore.focus : 'root';
+      thBefore = null;
+    }
+    layout();
+    updateClasses();
+    frameFocus();
+    kick();
+  }
+
+  const sheets = { works: menu, checklist: check, play: playMenu };
+  const TABS = { works: worksTab, checklist: checkTab, play: playTab };
   const openSheetName = () => Object.keys(sheets).find((k) => sheets[k].classList.contains('open')) || null;
 
   function paintTabs(which) {
@@ -1225,9 +1421,9 @@
     hideNote();
     sheets[which].classList.add('open');
     paintTabs(which);
-    const rows = which === 'works'
-      ? (A.works || []).length
-      : (A.checklist || []).reduce((n, g) => n + g.items.length, 0);
+    const rows = which === 'works' ? (A.works || []).length
+      : which === 'play' ? 2
+        : (A.checklist || []).reduce((n, g) => n + g.items.length, 0);
     SND.arpeggio(Array.from({ length: Math.min(rows, 8) }, (_, i) => ({ depth: 1, index: i })));
     frameFocus();
     kick();
@@ -1247,7 +1443,8 @@
 
   renderMenu();
   renderCheck();
-  [['works', worksTab], ['checklist', checkTab]].forEach(([which, tabEl]) => {
+  renderPlay();
+  [['works', worksTab], ['checklist', checkTab], ['play', playTab]].forEach(([which, tabEl]) => {
     tabEl.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey) return;
       e.preventDefault();
@@ -1280,6 +1477,7 @@
   addEventListener('hashchange', () => {
     if (location.hash === '#works') { openSheet('works'); return; }
     if (location.hash === '#checklist') { openSheet('checklist'); return; }
+    if (location.hash === '#play') { openSheet('play'); return; }
     const n = byId.get(decodeURIComponent(location.hash.slice(1))) || root;
     if (n.id === S.focus && !S.panelNode) return;
     closePanel(false);
@@ -1290,7 +1488,7 @@
 
   const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
   Promise.race([ready, new Promise((r) => setTimeout(r, 1500))]).then(() => {
-    const wantSheet = location.hash === '#works' ? 'works' : (location.hash === '#checklist' ? 'checklist' : null);
+    const wantSheet = { '#works': 'works', '#checklist': 'checklist', '#play': 'play' }[location.hash] || null;
     if (!openFromHash()) focus(root, { instant: true });
     if (wantSheet) openSheet(wantSheet);
     for (const n of visible) n.p = { ...n.t };

@@ -70,6 +70,38 @@
       { after: 'prototype-1', title: 'Summary: 256 Book + Prototype 1', href: 'project-1/', cover: 'project-1/project-1-a' },
     ],
 
+    // PLAY → Themes: what each week was about, in a few words taken from the
+    // week's own nodes. The same word in two weeks is one thread; `related`
+    // joins a theme to the one it led to.
+    themes: {
+      weeks: {
+        w1: ['pigeons', 'the city'],
+        w2: ['pigeons', 'anti-bird spikes', 'unseen actions'],
+        w3: ['unseen actions', 'anti-bird spikes', 'AI'],
+        w4: ['evolution', 'coexistence', 'pattern and chance', 'future bodies'],
+        w5: ['evolution', 'the city', 'multispecies time', 'human attempts', 'memory'],
+        w6: ['pigeons', 'looking up', 'gesture'],
+        w7: ['pigeons', 'how pigeons see'],
+        w8: ['looking up', 'height', 'noticing other lives', 'the city'],
+        w9: ['the city', 'pigeons'],
+        w10: ['unseen actions', 'habit', 'the body', 'AI', 'game'],
+        w11: ['AI', 'the body', 'habit'],
+        w12: ['AI', 'the body', 'meaningless actions', 'teaching', 'stickers'],
+        w14: ['small gestures', 'habit', 'AI', 'umwelt', 'stickers', 'data'],
+      },
+      related: [
+        ['anti-bird spikes', 'human attempts'],
+        ['coexistence', 'multispecies time'],
+        ['pigeons', 'noticing other lives'],
+        ['how pigeons see', 'looking up'],
+        ['gesture', 'the body'],
+        ['future bodies', 'the body'],
+        ['unseen actions', 'small gestures'],
+        ['meaningless actions', 'small gestures'],
+        ['how pigeons see', 'umwelt'],
+      ],
+    },
+
     // The Living Archive overview handed out in class: each line as it was
     // written, and the nodes on the map it points at. Ticking a line plays
     // those nodes the same way ticking a work does.

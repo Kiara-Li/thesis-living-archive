@@ -404,3 +404,27 @@ a.wm-link:hover .go { color: var(--fg); }
   .wm-no { display: none; }
   .ck-row .wm-tick { grid-template-columns: 28px 1fr; }
 }
+
+/* ── play ──────────────────────────────────────────── */
+
+.play-menu { width: min(440px, calc(100vw - 2 * var(--gutter))); }
+.pl-body { display: block; }
+.pl-t { display: block; margin-bottom: 6px; }
+.pl-d { display: block; color: var(--mute); font-size: 11px; }
+.pl-row.on .pl-d { color: var(--fg); }
+
+/* themes: the map goes dark, the week's words stay lit */
+.themes { opacity: 0; transition: opacity 0.6s ease 0.15s; pointer-events: none; }
+.themes.on { opacity: 1; pointer-events: auto; }
+.th rect { fill: var(--bg); stroke: var(--fg); stroke-width: 1.2; }
+.th text { fill: var(--fg); font-family: var(--mono); font-size: 12px; font-weight: 500; dominant-baseline: central; }
+.th { cursor: default; transition: opacity 0.25s; }
+.th-br { fill: none; stroke: var(--fg); stroke-opacity: 0.55; stroke-width: 1; transition: stroke-opacity 0.25s; }
+.th-arc { fill: none; stroke: var(--fg); stroke-opacity: 0.6; stroke-width: 1.2; transition: stroke-opacity 0.25s; }
+.th-arc.rel { stroke-dasharray: 1 4; stroke-linecap: round; stroke-width: 1.6; }
+.themes.hover .th:not(.hl) { opacity: 0.22; }
+.themes.hover .th.hl rect { fill: var(--fg); }
+.themes.hover .th.hl text { fill: var(--bg); }
+.themes.hover .th-br:not(.hl), .themes.hover .th-arc:not(.hl) { stroke-opacity: 0.1; }
+.themes.hover .th-arc.hl { stroke-opacity: 1; stroke-width: 1.8; }
+body.themes-dark .node.week .ring { stroke: var(--dim); }
