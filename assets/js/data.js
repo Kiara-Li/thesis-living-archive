@@ -60,14 +60,14 @@
         ] },
       { id: 'prototype-2', title: 'Prototype 2.B — Stickers', kind: 'Stickers', date: '11.21', href: 'prototype-2/b/', process: 'w14-stickers', cover: 'covers/c-prototype-2',
         trail: ['w12-sticker', 'w12-sticker-refs', 'w14-notice', 'w14-notice-refs', 'w14-stickers'] },
-      { id: 'prototype-2c', title: 'Prototype 2.C — Pull to Refresh (Final)', kind: 'Paper', date: '12.05', href: 'prototype-2/c/', process: 'w14-stickers', cover: 'covers/c-prototype-2c',
+      { id: 'prototype-2c', title: 'Prototype 2.C — Pull to Refresh', final: true, kind: 'Paper', date: '12.05', href: 'prototype-2/c/', process: 'w14-stickers', cover: 'covers/c-prototype-2c',
         trail: ['w12-sticker', 'w12-sticker-refs', 'w14-notice', 'w14-notice-refs', 'w14-stickers'] },
     ],
 
     // Summary lines in the WORKS menu: a line under `after`, opening a page
     // that sums up the works above it.
     summaries: [
-      { after: 'prototype-1', title: 'Project 1 — Look Up', note: '01 + 02', href: 'project-1/', cover: 'project-1/project-1-a' },
+      { after: 'prototype-1', title: 'Summary: 256 Book + Prototype 1', href: 'project-1/', cover: 'project-1/project-1-a' },
     ],
 
     // The Living Archive overview handed out in class: each line as it was

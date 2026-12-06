@@ -387,6 +387,7 @@ a.wm-link:hover .go { color: var(--fg); }
 .wm-sum-link { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; padding: 10px 10px 10px 2px; color: var(--mute); }
 .wm-sum-link:hover { color: var(--fg); }
 .wm-sum-no { display: inline-block; width: 70px; }
+.wm-final { font-weight: 400; }
 
 .wm-foot { display: flex; gap: 20px; font-size: 10px; color: var(--mute); padding-top: 9px; }
 
