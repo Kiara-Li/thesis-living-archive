@@ -62,8 +62,8 @@
         trail: ['w14-notice', 'w14-notice-refs'] },
       { id: 'prototype-2', title: 'Prototype 2.B — Stickers', kind: 'Stickers', date: '11.21', href: 'prototype-2/b/', process: 'w14-stickers', cover: 'covers/c-prototype-2',
         trail: ['w12-sticker', 'w12-sticker-refs', 'w14-notice', 'w14-notice-refs', 'w14-stickers'] },
-      { id: 'prototype-2c', title: 'Prototype 2.C — Pull to Refresh', final: true, kind: 'Paper', date: '12.05', href: 'prototype-2/c/', process: 'w14-stickers', cover: 'covers/c-prototype-2c',
-        trail: ['w12-sticker', 'w12-sticker-refs', 'w14-notice', 'w14-notice-refs', 'w14-stickers'] },
+      { id: 'prototype-2c', title: 'Prototype 2.C — Pull to Refresh', final: true, kind: 'Paper', date: '12.05', href: 'prototype-2/c/', process: 'w15-p2c', cover: 'covers/c-prototype-2c',
+        trail: ['w15-coming-back', 'w15-pull', 'w15-directions', 'w15-turn', 'w15-form', 'w15-sources', 'w15-p2c', 'w15-crit', 'w15-try', 'w15-direction'] },
     ],
 
     // Summary lines in the WORKS menu: a line under `after`, opening a page
@@ -90,6 +90,7 @@
         w11: ['AI', 'the body', 'habit'],
         w12: ['AI', 'the body', 'meaningless actions', 'teaching', 'stickers'],
         w14: ['small gestures', 'habit', 'AI', 'umwelt', 'stickers', 'data'],
+        w15: ['small gestures', 'animals', 'pull to refresh', 'interfaces'],
       },
       related: [
         ['anti-bird spikes', 'human attempts'],
@@ -101,6 +102,8 @@
         ['unseen actions', 'small gestures'],
         ['meaningless actions', 'small gestures'],
         ['how pigeons see', 'umwelt'],
+        ['pigeons', 'animals'],
+        ['small gestures', 'pull to refresh'],
       ],
     },
 
@@ -2267,6 +2270,7 @@ Assuming Week One is completed as planned.`,
               id: 'w14-notice', kind: 'step', icon: 'page', label: 'Prototype 2.a · NOTICE',
               title: 'Prototype 2.a — NOTICE (11.16–11.21)',
               images: ['w14/notice-figma', 'w14/notice-screen-1'],
+              video: '_AqPwxEZxcc',
               links: [{ label: 'Prototype 2.A — the work page', url: 'works/prototype-2/a/' }],
               children: [
                 {
@@ -2451,6 +2455,133 @@ So it's just this: how big or small a body movement is, and these small differen
                   text: `And there's a project I saw on Xiaohongshu by a Central Saint Martins student, translating George Brecht's Drip Music: Fluxus turned ordinary actions into events anyone could interpret, but in the streaming era, algorithms quietly pull those interpretations back into a controllable range.`,
                   images: ['w14-influences/drip-music'],
                   links: [{ label: '4天能做什么 · Tao (Xiaohongshu)', url: 'https://www.xiaohongshu.com/discovery/item/690fd086000000000301848f?xsec_token=ABD1prp7KM6SwPEAhQ6g2HkUgYCxRkCEdu6KZN1fQeOkM=&xsec_source=pc_share' }],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          id: 'w15', kind: 'week', label: 'Pull to Refresh',
+          date: '12.02', tag: 'Prototype 2',
+          children: [
+            {
+              id: 'w15-coming-back', kind: 'step', label: 'Things I Keep Coming Back To',
+              title: '12.2 · Things I keep coming back to',
+              text: `I saw a post where a teacher in a lab said a student's hand motion path (动线) was bad, so the student would cause trouble in the lab. Leaving the teacher aside, I didn't know labs look at hand motion paths at all. This is a field I never touched, and I find it very interesting.
+
+Gestures and unconscious actions are interesting on their own. With or without AI, they can stand.
+
+I still really want to do something with animals, like enrichment (丰容) or lab animals. Maybe I should follow my nature and do animals. But I also hope this project can bring me something, maybe for grad school. Sometimes I think giving up one side for the other is OK, but I always want everything. Maybe too greedy.
+
+On Levy Lorenzo's "there's no problem to solve in music": in some way it is right, but if I don't listen to music I fall into panic. Even when I'm most nervous I listen to music. So its value definitely exists. I can't say unconscious gestures have no value either.`,
+              children: [
+                {
+                  id: 'w15-pull', kind: 'step', label: 'Pull to Refresh: The Action',
+                  title: '12.3 · Pull to refresh: the action',
+                  text: `I wanted to make a paper mechanism people can actually move, where pulling something turns the pages. The pull is the action and it is the key. The pages turning one by one is also a key. I thought it could talk about something hidden inside an unconscious action: maybe the effort hidden in it, or what is hidden through training.
+
+I wanted the pull to connect to a real pull in daily life. I like Naoto Fukasawa's CD player for MUJI: he borrowed the pull cord of a ventilation fan and put it on something else. Borrowing a gesture and putting it on other things — I really like this idea. From my earlier list I like the bus pull cord.`,
+                  links: [{ label: 'Naoto Fukasawa, Christophorus interview', url: 'https://porsche.com/uk/aboutporsche/christophorusmagazine/archive/380/articleoverview/article01' }],
+                  children: [
+                    {
+                      id: 'w15-directions', kind: 'step', icon: 'list', label: 'Two Directions I Considered',
+                      sections: [{ title: 'Two directions I considered', items: [
+                        "I put the object down and don't say anything, and people know it can be pulled. When they pull, what unfolds tells them why they thought it could be pulled. It's like you don't need to think, but there is still some thinking inside, like solving a puzzle.",
+                        "AI and the action itself, but not data learning. Now it is a physical thing. Data learning mostly happens when you touch things online. If I just borrow this mechanism onto a paper book, what is the benefit? If I can't find a strong turning point, it would be better to make a plugin online. The decisive moment is: why bring this to paper for the experiment?",
+                      ] }],
+                      children: [
+                        {
+                          id: 'w15-turn', kind: 'step', label: 'The Turn',
+                          text: `Now UI design tries every way to connect old gestures to new things, even future things. Apple's frosted glass (Liquid Glass) is preparing for the future, maybe for VR-style interaction where glass separates us from physical objects. They still take inspiration from real life, and bring people's behaviors — unconscious or learned — into interaction.
+
+I want to reverse it. Take a very common interaction and keep tracing it back.
+
+I chose pull to refresh. I also thought about the future: if this generation all thinks pulling down means refreshing, what happens later? When people look at future interaction design and trace it back, will they think of what people before went through? Like skeuomorphic design — we still know why it was designed that way. But tech has already extended it: pull down to refresh, the gesture for phone calls. If it keeps going, will the original meaning be lost one day?
+
+To keep this project clear, I go only from now back to the past. Doing just this is already very interesting. The future I will think about when the thesis goes further.`,
+                          children: [
+                            {
+                              id: 'w15-form', kind: 'step', icon: 'image', label: 'The Form',
+                              text: `A phone-sized paper object. The phone is already the whole form, so the first layer is not the phone.
+
+7 layers. Every layer is a downward pull that brings something new. From now back to the past: Wall-Mounted CD Player (Naoto Fukasawa for MUJI, 1999) → Zipper (Gideon Sundback, 1913) → Liberty Bell Slot Machine (Charles Fey, 1899) → Spring Shade Roller (Stewart Hartshorn, 1864) → Fire Alarm Telegraph (Channing & Farmer, 1852) → Exultet Roll (Monte Cassino, c. 1075–1080) → The Fall (Genesis 3:6).
+
+The last layer: a hand picking the apple (Genesis / paintings). I'm not making a critique. People can read it however they want. I just want to say: pull down, and something refreshes.
+
+Every text is a quotation from an article, a book, a patent or a court record. I don't write my own sentences. Front: one quote. Back: the concept, with sources.
+
+Some verbs on the back are replaced by UI icons. Colors: the basic HTML colors.
+
+No photos of my own.`,
+                              images: ['p2c-print/for-prints',
+                                'p2c-cards/obj-01-front', 'p2c-cards/obj-01-back', 'p2c-cards/obj-02-front', 'p2c-cards/obj-02-back',
+                                'p2c-cards/obj-03-front', 'p2c-cards/obj-03-back', 'p2c-cards/obj-04-front', 'p2c-cards/obj-04-back',
+                                'p2c-cards/obj-05-front', 'p2c-cards/obj-05-back', 'p2c-cards/obj-06-front', 'p2c-cards/obj-06-back',
+                                'p2c-cards/obj-07-front', 'p2c-cards/obj-07-back'],
+                              children: [
+                                {
+                                  id: 'w15-sources', kind: 'step', icon: 'links', label: 'Sources for the Layers',
+                                  links: [
+                                    { label: 'Pull to refresh · Wikipedia', url: 'https://en.wikipedia.org/wiki/Pull-to-refresh' },
+                                    { label: 'Loren Brichter in The Guardian (2017), via Longreads', url: 'https://longreads.com/2017/10/10/immature-architects/' },
+                                    { label: 'Slot machine · Encyclopaedia Britannica', url: 'https://www.britannica.com/topic/slot-machine' },
+                                    { label: 'Tristan Harris, via Business Insider', url: 'https://businessinsider.in/ex-googler-slams-designers-for-making-apps-addictive-like-slot-machines/amp_articleshow/52441130.cms' },
+                                    { label: 'Wall-Mounted CD Player · Naoto Fukasawa, Christophorus interview', url: 'https://porsche.com/uk/aboutporsche/christophorusmagazine/archive/380/articleoverview/article01' },
+                                    { label: 'Wall-Mounted CD Player · Google Arts & Culture', url: 'https://artsandculture.google.com/asset/naoto-fukusawa-on-why-objects-shouldn%E2%80%99t-stand-out-too-much-naoto-fukasawa/NgF4SgnDUKwxiQ' },
+                                    { label: 'Zipper · Lemelson-MIT, Whitcomb Judson', url: 'https://lemelson.mit.edu/resources/whitcomb-judson' },
+                                    { label: 'Fire alarm · IEEE Milestone, Electric Fire Alarm System, 1852', url: 'https://ethw.org/Milestones:Electric_Fire_Alarm_System,_1852' },
+                                    { label: 'Fire alarm · Ingenium, fire alarm box', url: 'https://collection.ingenium.ca/en/id/1967.0045.001' },
+                                    { label: 'Fire alarm · Apple Support, Emergency SOS', url: 'https://support.apple.com/102262' },
+                                    { label: 'Spring shade roller / notification shade · Android Open Source Project commit', url: 'https://android.googlesource.com/platform/frameworks/base/+/484130bf1fc3' },
+                                    { label: 'Exultet Roll · Wikipedia', url: 'https://en.wikipedia.org/wiki/Exultet_roll' },
+                                    { label: 'Exultet Roll · British Library Add MS 30337, via Medieval Writing', url: 'https://medievalwritings.atillo.com.au/exercises/exultet/flexultet.htm' },
+                                    { label: 'The Fall · Albrecht Dürer, Adam and Eve (1504), National Gallery of Art', url: 'https://drupal-prerelease.nga.gov/artworks/35102-adam-and-eve' },
+                                  ],
+                                  text: `Skeuomorphs as "threshold devices": N. Katherine Hayles, How We Became Posthuman (1999).`,
+                                  todo: 'Hartshorn v. Tripp link',
+                                },
+                                {
+                                  id: 'w15-p2c', kind: 'work', label: 'Prototype 2.C · Pull to Refresh', href: 'works/prototype-2/c/',
+                                  children: [
+                                    {
+                                      id: 'w15-crit', kind: 'step', icon: 'chat', label: 'Crit',
+                                      title: '12.4 · Crit and what’s next',
+                                      sections: [
+                                        { title: 'Feedback I got', items: [
+                                          'I got feedback that as an object it is very successful, and the way it sits on the table makes people want to pick it up.',
+                                          'I got feedback that the connections work: modern app design (scroll, refresh), the Bible, and the human instinct to pull or try, which feels very human.',
+                                          'I got feedback that it was hard to tell what my opinion is on it. I also got feedback that leaving it this way is fine.',
+                                          'I got feedback wishing the ending tells something — when you pull to the end, you find something that surprises you.',
+                                          'I got feedback that I could make 7 or 10 of these to test, and that there are many ways to do it.',
+                                          'I got feedback about building it inside a phone screen so it can be an infinite scroll.',
+                                          'I got feedback to think about how this gesture would pass through mobile UX if we move to a new interface.',
+                                          'Feedback for everyone: by March–April, we should have a position and an impact. And don’t leave digital to the end — start thinking now about what the digital part is, so it is a hybrid process and not a translation at the end, without leaving the physical behind.',
+                                        ] },
+                                        { title: 'My own note', items: ['Don’t forget to make more things close to real life. Try both.'] },
+                                      ],
+                                      children: [
+                                        {
+                                          id: 'w15-try', kind: 'step', label: 'What I Want to Try',
+                                          text: 'Some speculative design: now the UI is like this, but in the future it could be something like this.',
+                                        },
+                                        {
+                                          id: 'w15-direction', kind: 'step', label: 'Direction',
+                                          text: `My final thesis direction is settled: I want to research these interaction gestures — pull to refresh, the slot machine pull, "Pictures Under Glass" (Bret Victor), and what real interaction is.
+
+I still want to ask whether this can connect with animals, for example zoo enrichment: keepers design objects that invite animals to pull, push or search for food, so they can keep using their natural behaviors.`,
+                                          links: [{ label: 'Bret Victor, "A Brief Rant on the Future of Interaction Design", via Daring Fireball', url: 'https://daringfireball.net/linked/2011/11/08/brief-rant' }],
+                                        },
+                                      ],
+                                    },
+                                  ],
+                                },
+                              ],
+                            },
+                          ],
+                        },
+                      ],
+                    },
+                  ],
                 },
               ],
             },
