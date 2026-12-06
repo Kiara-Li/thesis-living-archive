@@ -249,3 +249,4 @@ ul.about-meta li:first-child { padding-left: 0; border-left: 0; }
 .sum-pages { display: grid; gap: 14px; }
 .sum-pages button { display: block; width: 100%; }
 .work .sum-pages button img { height: auto; display: block; }
+.p1-use { margin-top: -24px; }
