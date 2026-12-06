@@ -244,3 +244,8 @@ ul.about-meta li:first-child { padding-left: 0; border-left: 0; }
   .p2c-obj .no { grid-column: 1 / -1; }
   .p2c-obj .ph { grid-column: 1 / -1; }
 }
+
+/* Project 1 summary — two portfolio pages, full width */
+.sum-pages { display: grid; gap: 14px; }
+.sum-pages button { display: block; width: 100%; }
+.work .sum-pages button img { height: auto; display: block; }

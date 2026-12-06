@@ -1039,7 +1039,11 @@
             </button>
             <a class="wm-t wm-link" href="works/${esc(w.href)}">${esc(w.title)}<i class="go">↗</i></a>
             ${w.cover ? `<a class="wm-peek" href="works/${esc(w.href)}" tabindex="-1" aria-hidden="true"><img src="${full(w.cover)}" alt="" loading="lazy"></a>` : ''}
-          </li>`).join('')}
+          </li>${(A.summaries || []).filter((s) => s.after === w.id).map((s) => `
+          <li class="wm-row wk-row wm-sum">
+            <a class="wm-link wm-sum-link" href="works/${esc(s.href)}"><span class="wm-sum-no">${esc(s.note)}</span>${esc(s.title)}<i class="go">↗</i></a>
+            ${s.cover ? `<a class="wm-peek" href="works/${esc(s.href)}" tabindex="-1" aria-hidden="true"><img src="${full(s.cover)}" alt="" loading="lazy"></a>` : ''}
+          </li>`).join('')}`).join('')}
         <li class="wm-row wk-row ghost">
           <span class="wm-tick wk-tick"><span class="wm-box">[ ]</span><span class="wm-no">${pad2(works.length + 1)}</span></span>
           <span class="wm-t">…</span>

@@ -64,6 +64,12 @@
         trail: ['w12-sticker', 'w12-sticker-refs', 'w14-notice', 'w14-notice-refs', 'w14-stickers'] },
     ],
 
+    // Summary lines in the WORKS menu: a line under `after`, opening a page
+    // that sums up the works above it.
+    summaries: [
+      { after: 'prototype-1', title: 'Project 1 — Look Up', note: '01 + 02', href: 'project-1/', cover: 'project-1/project-1-a' },
+    ],
+
     // The Living Archive overview handed out in class: each line as it was
     // written, and the nodes on the map it points at. Ticking a line plays
     // those nodes the same way ticking a work does.

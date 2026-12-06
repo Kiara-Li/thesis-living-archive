@@ -382,6 +382,12 @@ a.wm-link:hover .go { color: var(--fg); }
 .wm-peek img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; margin: 0 0 12px; }
 @media (hover: hover) { .wk-row:hover .wm-peek { max-height: 300px; } }
 
+/* a summary line: closes off the works above it */
+.wm-sum { border-bottom: 1.5px solid var(--line); }
+.wm-sum-link { font-family: var(--mono); font-size: 11px; letter-spacing: 0.04em; padding: 10px 10px 10px 2px; color: var(--mute); }
+.wm-sum-link:hover { color: var(--fg); }
+.wm-sum-no { display: inline-block; width: 70px; }
+
 .wm-foot { display: flex; gap: 20px; font-size: 10px; color: var(--mute); padding-top: 9px; }
 
 /* the checklist sheet: the class overview, line by line */
