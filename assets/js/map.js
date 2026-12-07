@@ -1221,11 +1221,11 @@
 
   const GAMES = [
     { key: 'connect', title: 'Connect',
-      text: 'Drag any box onto another box to draw a line between them. Click the ↔ tag on the line to see the two side by side, with room for your notes. The lines are not saved.' },
+      text: 'Drag one box onto another to link them. Lines are not saved.' },
     { key: 'themes', title: 'Themes',
-      text: 'The whole map opens at once and goes dark. What stays lit is what each week was about, so you can follow how the thesis moved through the semester. A line joins a theme to the next week it came back, and a dotted line to what it led to.' },
+      text: 'The map goes dark and shows what each week was about.' },
     { key: 'race', title: 'Theme Race',
-      text: 'The themes race each other week by week. Drag the week bar: a theme moves up to the week it was last worked on and waits there until it comes back. The ones from that week light up.' },
+      text: 'Drag through the weeks and watch the themes overtake each other.' },
   ];
 
   function renderPlay() {
@@ -1408,126 +1408,28 @@
   }
 
 
-  /* ── theme race: a small window, a week bar, the themes overtaking ── */
+  /* ── theme race: a small window at the bottom left (see race.js) ── */
 
   const racePanel = $('#race');
-  const RACE_TOP = 15;
-  const RACE_ROW = 24;
-  const raceWeeks = weeks.filter((w) => (TH.weeks[w.id] || []).length);
-  let raceAt = -1;
-  let raceTimer = null;
-
-  // where every theme stands after week i: the last week it was worked on
-  function raceStand(i) {
-    const m = new Map();
-    for (let k = 0; k <= i; k++) {
-      (TH.weeks[raceWeeks[k].id] || []).forEach((t) => {
-        const r = m.get(t) || { t, first: k, n: 0 };
-        r.last = k; r.n += 1; m.set(t, r);
-      });
-    }
-    return [...m.values()].sort((a, b) => b.last - a.last || b.n - a.n || a.first - b.first);
-  }
-
-  function renderRace() {
-    const n = raceWeeks.length;
-    racePanel.innerHTML = `
-      <div class="rc-head"><span class="rc-title">Theme Race</span><button type="button" class="wm-close" aria-label="Close">×</button></div>
-      <div class="rc-axis">${raceWeeks.map((w, i) => `<span data-i="${i}">W${w.num}</span>`).join('')}</div>
-      <div class="rc-track" style="height:${RACE_TOP * RACE_ROW}px"><div class="rc-big"></div></div>
-      <div class="rc-bar">
-        <input type="range" class="rc-range" min="0" max="${n - 1}" step="1" value="0" aria-label="Week">
-        <button type="button" class="rc-play" aria-label="Play">▶</button>
-      </div>
-      <div class="rc-ticks">${raceWeeks.map((w, i) => `<button type="button" data-i="${i}">${w.num}</button>`).join('')}</div>`;
-    racePanel.querySelector('.wm-close').onclick = () => setGame('race', false);
-    const range = racePanel.querySelector('.rc-range');
-    range.oninput = () => { stopRace(); raceTo(+range.value); };
-    racePanel.querySelectorAll('.rc-ticks button').forEach((b) => { b.onclick = () => { stopRace(); raceTo(+b.dataset.i); }; });
-    racePanel.querySelector('.rc-play').onclick = () => (raceTimer ? stopRace() : playRace());
-  }
-
-  // one x scale for the axis, the pills and the week bar; the right edge
-  // is left free so the last week's pills have room
-  const RACE_FREE = 150;
-  const raceX = (track, f) => 7 + f * Math.max(40, track.clientWidth - RACE_FREE - 14);
-
-  function racePlace() {
-    const n = raceWeeks.length;
-    const track = racePanel.querySelector('.rc-track');
-    const f = (i) => (n > 1 ? i / (n - 1) : 0);
-    racePanel.querySelector('.rc-range').style.width = `${Math.max(40, track.clientWidth - RACE_FREE)}px`;
-    racePanel.querySelectorAll('.rc-axis span, .rc-ticks button').forEach((el) => { el.style.left = `${raceX(track, f(+el.dataset.i))}px`; });
-    track.querySelectorAll('.rc-row').forEach((el) => {
-      const x = raceX(track, f(+el.dataset.last));
-      el.querySelector('.rc-trail').style.width = `${x}px`;
-      el.querySelector('.rc-pill').style.left = `${x}px`;
-    });
-  }
-
-  function raceTo(i) {
-    if (i === raceAt) return;
-    raceAt = i;
-    const wk = raceWeeks[i];
-    const now = new Set(TH.weeks[wk.id] || []);
-    const track = racePanel.querySelector('.rc-track');
-    racePanel.querySelector('.rc-range').value = i;
-    racePanel.querySelectorAll('.rc-ticks button').forEach((b) => b.classList.toggle('on', +b.dataset.i === i));
-    racePanel.querySelector('.rc-big').textContent = `W${wk.num}`;
-    const stand = raceStand(i).slice(0, RACE_TOP);
-    const keep = new Set(stand.map((r) => r.t));
-    track.querySelectorAll('.rc-row').forEach((el) => {
-      if (!keep.has(el.dataset.t)) { el.classList.add('out'); setTimeout(() => { if (el.classList.contains('out')) el.remove(); }, 450); }
-    });
-    stand.forEach((r, rank) => {
-      let el = [...track.querySelectorAll('.rc-row')].find((x) => x.dataset.t === r.t);
-      if (!el) {
-        el = document.createElement('div');
-        el.className = 'rc-row out';
-        el.dataset.t = r.t;
-        el.innerHTML = `<span class="rc-trail"></span><span class="rc-pill"><b></b><i></i></span>`;
-        el.style.transform = `translateY(${RACE_TOP * RACE_ROW}px)`;
-        track.appendChild(el);
-        void el.offsetWidth;
-      }
-      el.classList.remove('out');
-      el.classList.toggle('now', now.has(r.t));
-      el.dataset.last = r.last;
-      el.style.transform = `translateY(${rank * RACE_ROW}px)`;
-      el.querySelector('b').textContent = r.t;
-      el.querySelector('i').textContent = r.n > 1 ? `×${r.n}` : '';
-    });
-    racePlace();
-    SND.node(wk, 0, 0.6);
-  }
-
-  function playRace() {
-    racePanel.querySelector('.rc-play').textContent = '❚❚';
-    if (raceAt >= raceWeeks.length - 1) raceTo(0);
-    raceTimer = setInterval(() => {
-      if (raceAt >= raceWeeks.length - 1) { stopRace(); return; }
-      raceTo(raceAt + 1);
-    }, 1100);
-  }
-  function stopRace() {
-    clearInterval(raceTimer); raceTimer = null;
-    const b = racePanel.querySelector('.rc-play');
-    if (b) b.textContent = '▶';
-  }
+  let race = null;
 
   function raceOn() {
-    if (!raceWeeks.length) return;
+    if (!window.Race) return;
     if (innerWidth < 640) closeSheets(true);
-    renderRace();
-    raceAt = -1;
+    racePanel.innerHTML = `
+      <div class="rc-head"><span class="rc-title">Theme Race</span>
+        <span><a class="rc-full" href="race/">Full page ↗</a><button type="button" class="wm-close" aria-label="Close">×</button></span></div>
+      <div class="rc-body"></div>`;
+    racePanel.querySelector('.wm-close').onclick = () => setGame('race', false);
     racePanel.classList.add('open');
-    if (!racePlace.bound) { racePlace.bound = true; addEventListener('resize', () => { if (S.play.race) racePlace(); }); }
     SND.sweep();
-    raceTo(0);
-    setTimeout(() => { if (S.play.race && raceAt === 0) playRace(); }, 700);
+    race = window.Race.mount(racePanel.querySelector('.rc-body'), {
+      onStep: (i) => SND.node({ depth: 1, index: i }, 0, 0.6),
+    });
+    setTimeout(() => { if (race && S.play.race) race.play(); }, 700);
   }
   function raceOff() {
-    stopRace();
+    if (race) { race.destroy(); race = null; }
     racePanel.classList.remove('open');
     SND.low();
   }

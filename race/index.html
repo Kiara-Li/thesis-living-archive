@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Theme Race — Living Archive</title>
+  <meta name="description" content="The themes of Kiara Li's Thesis 1, week by week. BFA Communication Design, Fall 2026.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css?v=8">
+  <link rel="stylesheet" href="../assets/css/race.css?v=2">
+</head>
+<body class="race-page">
+  <header class="site-header">
+    <div class="ident">
+      <span class="name"><a href="https://kiarali.com/" target="_blank" rel="noopener" class="me">Kiara Li ↗</a> — <a href="../">Living Archive</a></span><br>
+      <span class="sub">BFA Communication Design · Thesis 1 · Fall 2026</span>
+    </div>
+    <nav class="nav">
+      <div class="tabs">
+        <a href="../#works">Works</a>
+        <a href="../#checklist">Checklist</a>
+        <a href="../#play" aria-current="page">Play</a>
+      </div>
+      <button class="sound-toggle" id="sound" type="button">Sound on</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="rc-head">
+      <h1>Theme Race</h1>
+      <a class="rc-back" href="../#play">← Back to the map</a>
+    </div>
+    <div id="race"></div>
+  </main>
+
+  <script src="../assets/js/data.js?v=57"></script>
+  <script src="../assets/js/sound.js?v=10"></script>
+  <script src="../assets/js/race.js?v=2"></script>
+  <script>
+    (() => {
+      const SND = window.MusicBox;
+      const btn = document.getElementById('sound');
+      const paint = () => { btn.textContent = SND.on ? 'Sound on' : 'Sound off'; };
+      btn.onclick = () => { SND.toggle(); paint(); };
+      paint();
+      const el = document.getElementById('race');
+      const rowH = innerWidth < 640 ? 28 : 38;
+      const race = Race.mount(el, {
+        rows: 15, rowH, free: innerWidth < 640 ? 150 : 220,
+        onStep: (i) => SND.node({ depth: 1, index: i }, 0, 0.6),
+      });
+      setTimeout(() => race.play(), 800);
+    })();
+  </script>
+</body>
+</html>

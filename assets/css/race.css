@@ -1,0 +1,61 @@
+/* Theme Race (race.js): used in the PLAY window and on race/ */
+.rc-track { position: relative; overflow: hidden; }
+.rc-big {
+  position: absolute; right: 0; bottom: -0.1em;
+  font-family: var(--sans); font-weight: 700; font-size: 64px; line-height: 1; color: #222;
+  pointer-events: none;
+}
+.rc-row {
+  position: absolute; left: 0; right: 0; top: 0; height: 24px;
+  --hue: #777;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
+}
+.rc-row.out { opacity: 0; }
+.rc-trail {
+  position: absolute; left: 0; top: 50%; height: 0; border-top: 1px dashed #444;
+  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rc-pill {
+  position: absolute; top: 50%; transform: translate(-4px, -50%);
+  white-space: nowrap; font-size: 10.5px; line-height: 1; padding: 4px 9px;
+  border: 1px solid #555; border-radius: 999px; color: #777; background: var(--bg);
+  transition: left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s, border-color 0.3s, background 0.3s;
+}
+/* themes that keep coming back keep their own colour */
+.rc-row.hue .rc-pill { color: var(--hue); border-color: var(--hue); }
+.rc-row.hue .rc-trail { border-top-color: var(--hue); opacity: 0.6; }
+/* this week's themes are lit */
+.rc-row.now .rc-pill { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+.rc-row.now .rc-trail { border-top: 1px solid var(--fg); opacity: 1; }
+.rc-row.hue.now .rc-pill { background: var(--hue); border-color: var(--hue); }
+.rc-row.hue.now .rc-trail { border-top-color: var(--hue); }
+
+.rc-bar { display: flex; align-items: center; margin-top: 14px; }
+.rc-range { flex: 0 0 auto; -webkit-appearance: none; appearance: none; height: 1.5px; background: var(--line); margin: 0; cursor: pointer; }
+.rc-range::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--fg); cursor: grab; }
+.rc-range::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--fg); cursor: grab; }
+/* play / pause, drawn */
+.rc-play { position: relative; width: 22px; height: 22px; margin-left: 22px; color: var(--mute); }
+.rc-play:hover { color: var(--fg); }
+.rc-play::before {
+  content: ''; position: absolute; left: 7px; top: 5px;
+  border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor;
+}
+.rc-play.on::before { left: 6px; top: 5px; width: 3px; height: 12px; border: 0; background: currentColor; box-shadow: 6px 0 0 currentColor; }
+.rc-ticks { position: relative; height: 18px; margin-top: 8px; }
+.rc-ticks button { position: absolute; top: 0; transform: translateX(-50%); font-size: 9px; color: var(--mute); padding: 2px 1px; white-space: nowrap; }
+.rc-ticks button:hover, .rc-ticks button.on { color: var(--fg); }
+@media (max-width: 640px) {
+  .rc-ticks button:nth-child(even) { visibility: hidden; }
+}
+
+/* the full page */
+.race-page main { padding: 110px var(--gutter) 40px; max-width: 1320px; }
+.race-page .rc-big { font-size: 140px; }
+.race-page .rc-pill { font-size: 13px; padding: 6px 13px; }
+.race-page .rc-ticks button { font-size: 11px; }
+.race-page .rc-head { display: flex; justify-content: space-between; align-items: baseline; margin: 8px 0 22px; }
+.race-page h1 { font-family: var(--sans); font-weight: 600; font-size: 22px; margin: 0; }
+.race-page .rc-back { font-size: 11px; color: var(--mute); text-decoration: none; }
+.race-page .rc-back:hover { color: var(--fg); }
+@media (max-width: 640px) { .race-page .rc-big { font-size: 72px; } .race-page .rc-pill { font-size: 11px; padding: 4px 9px; } }
