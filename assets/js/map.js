@@ -147,7 +147,7 @@
     panelNode: null,
     noteNo: 0,
     noteFor: null,
-    play: { connect: false, themes: false },
+    play: { connect: false, themes: false, race: false },
   };
   let visible = [];
 
@@ -1224,6 +1224,8 @@
       text: 'Drag any box onto another box to draw a line between them. Click the ↔ tag on the line to see the two side by side, with room for your notes. The lines are not saved.' },
     { key: 'themes', title: 'Themes',
       text: 'The whole map opens at once and goes dark. What stays lit is what each week was about, so you can follow how the thesis moved through the semester. A line joins a theme to the next week it came back, and a dotted line to what it led to.' },
+    { key: 'race', title: 'Theme Race',
+      text: 'The themes race each other week by week. Drag the week bar: a theme moves up to the week it was last worked on and waits there until it comes back. The ones from that week light up.' },
   ];
 
   function renderPlay() {
@@ -1255,14 +1257,16 @@
     const hints = [];
     if (S.play.connect) hints.push('drag one box onto another to connect');
     if (S.play.themes) hints.push('hover a theme to follow it');
+    if (S.play.race) hints.push('drag the week bar');
     legendPlay.textContent = hints.length ? ` · ${hints.join(' · ')}` : '';
-    playTab.classList.toggle('playing', S.play.connect || S.play.themes);
+    playTab.classList.toggle('playing', S.play.connect || S.play.themes || S.play.race);
   }
 
   function setGame(key, on) {
     S.play[key] = on;
     if (key === 'connect') { if (on) SND.chord({ depth: 1, index: 0 }, { depth: 2, index: 3 }); else SND.low(); }
     if (key === 'themes') { if (on) themesOn(); else themesOff(); }
+    if (key === 'race') { if (on) raceOn(); else raceOff(); }
     paintPlay();
   }
 
@@ -1401,6 +1405,131 @@
     updateClasses();
     frameFocus();
     kick();
+  }
+
+
+  /* ── theme race: a small window, a week bar, the themes overtaking ── */
+
+  const racePanel = $('#race');
+  const RACE_TOP = 15;
+  const RACE_ROW = 24;
+  const raceWeeks = weeks.filter((w) => (TH.weeks[w.id] || []).length);
+  let raceAt = -1;
+  let raceTimer = null;
+
+  // where every theme stands after week i: the last week it was worked on
+  function raceStand(i) {
+    const m = new Map();
+    for (let k = 0; k <= i; k++) {
+      (TH.weeks[raceWeeks[k].id] || []).forEach((t) => {
+        const r = m.get(t) || { t, first: k, n: 0 };
+        r.last = k; r.n += 1; m.set(t, r);
+      });
+    }
+    return [...m.values()].sort((a, b) => b.last - a.last || b.n - a.n || a.first - b.first);
+  }
+
+  function renderRace() {
+    const n = raceWeeks.length;
+    racePanel.innerHTML = `
+      <div class="rc-head"><span class="rc-title">Theme Race</span><button type="button" class="wm-close" aria-label="Close">×</button></div>
+      <div class="rc-axis">${raceWeeks.map((w, i) => `<span data-i="${i}">W${w.num}</span>`).join('')}</div>
+      <div class="rc-track" style="height:${RACE_TOP * RACE_ROW}px"><div class="rc-big"></div></div>
+      <div class="rc-bar">
+        <input type="range" class="rc-range" min="0" max="${n - 1}" step="1" value="0" aria-label="Week">
+        <button type="button" class="rc-play" aria-label="Play">▶</button>
+      </div>
+      <div class="rc-ticks">${raceWeeks.map((w, i) => `<button type="button" data-i="${i}">${w.num}</button>`).join('')}</div>`;
+    racePanel.querySelector('.wm-close').onclick = () => setGame('race', false);
+    const range = racePanel.querySelector('.rc-range');
+    range.oninput = () => { stopRace(); raceTo(+range.value); };
+    racePanel.querySelectorAll('.rc-ticks button').forEach((b) => { b.onclick = () => { stopRace(); raceTo(+b.dataset.i); }; });
+    racePanel.querySelector('.rc-play').onclick = () => (raceTimer ? stopRace() : playRace());
+  }
+
+  // one x scale for the axis, the pills and the week bar; the right edge
+  // is left free so the last week's pills have room
+  const RACE_FREE = 150;
+  const raceX = (track, f) => 7 + f * Math.max(40, track.clientWidth - RACE_FREE - 14);
+
+  function racePlace() {
+    const n = raceWeeks.length;
+    const track = racePanel.querySelector('.rc-track');
+    const f = (i) => (n > 1 ? i / (n - 1) : 0);
+    racePanel.querySelector('.rc-range').style.width = `${Math.max(40, track.clientWidth - RACE_FREE)}px`;
+    racePanel.querySelectorAll('.rc-axis span, .rc-ticks button').forEach((el) => { el.style.left = `${raceX(track, f(+el.dataset.i))}px`; });
+    track.querySelectorAll('.rc-row').forEach((el) => {
+      const x = raceX(track, f(+el.dataset.last));
+      el.querySelector('.rc-trail').style.width = `${x}px`;
+      el.querySelector('.rc-pill').style.left = `${x}px`;
+    });
+  }
+
+  function raceTo(i) {
+    if (i === raceAt) return;
+    raceAt = i;
+    const wk = raceWeeks[i];
+    const now = new Set(TH.weeks[wk.id] || []);
+    const track = racePanel.querySelector('.rc-track');
+    racePanel.querySelector('.rc-range').value = i;
+    racePanel.querySelectorAll('.rc-ticks button').forEach((b) => b.classList.toggle('on', +b.dataset.i === i));
+    racePanel.querySelector('.rc-big').textContent = `W${wk.num}`;
+    const stand = raceStand(i).slice(0, RACE_TOP);
+    const keep = new Set(stand.map((r) => r.t));
+    track.querySelectorAll('.rc-row').forEach((el) => {
+      if (!keep.has(el.dataset.t)) { el.classList.add('out'); setTimeout(() => { if (el.classList.contains('out')) el.remove(); }, 450); }
+    });
+    stand.forEach((r, rank) => {
+      let el = [...track.querySelectorAll('.rc-row')].find((x) => x.dataset.t === r.t);
+      if (!el) {
+        el = document.createElement('div');
+        el.className = 'rc-row out';
+        el.dataset.t = r.t;
+        el.innerHTML = `<span class="rc-trail"></span><span class="rc-pill"><b></b><i></i></span>`;
+        el.style.transform = `translateY(${RACE_TOP * RACE_ROW}px)`;
+        track.appendChild(el);
+        void el.offsetWidth;
+      }
+      el.classList.remove('out');
+      el.classList.toggle('now', now.has(r.t));
+      el.dataset.last = r.last;
+      el.style.transform = `translateY(${rank * RACE_ROW}px)`;
+      el.querySelector('b').textContent = r.t;
+      el.querySelector('i').textContent = r.n > 1 ? `×${r.n}` : '';
+    });
+    racePlace();
+    SND.node(wk, 0, 0.6);
+  }
+
+  function playRace() {
+    racePanel.querySelector('.rc-play').textContent = '❚❚';
+    if (raceAt >= raceWeeks.length - 1) raceTo(0);
+    raceTimer = setInterval(() => {
+      if (raceAt >= raceWeeks.length - 1) { stopRace(); return; }
+      raceTo(raceAt + 1);
+    }, 1100);
+  }
+  function stopRace() {
+    clearInterval(raceTimer); raceTimer = null;
+    const b = racePanel.querySelector('.rc-play');
+    if (b) b.textContent = '▶';
+  }
+
+  function raceOn() {
+    if (!raceWeeks.length) return;
+    if (innerWidth < 640) closeSheets(true);
+    renderRace();
+    raceAt = -1;
+    racePanel.classList.add('open');
+    if (!racePlace.bound) { racePlace.bound = true; addEventListener('resize', () => { if (S.play.race) racePlace(); }); }
+    SND.sweep();
+    raceTo(0);
+    setTimeout(() => { if (S.play.race && raceAt === 0) playRace(); }, 700);
+  }
+  function raceOff() {
+    stopRace();
+    racePanel.classList.remove('open');
+    SND.low();
   }
 
   const sheets = { works: menu, checklist: check, play: playMenu };

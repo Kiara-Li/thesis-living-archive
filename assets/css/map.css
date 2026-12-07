@@ -413,6 +413,59 @@ a.wm-link:hover .go { color: var(--fg); }
 .pl-d { display: block; color: var(--mute); font-size: 11px; }
 .pl-row.on .pl-d { color: var(--fg); }
 
+/* theme race: a window at the bottom left, the themes overtaking week by week */
+.race {
+  position: fixed; left: var(--gutter); bottom: 64px; z-index: 25;
+  width: min(600px, calc(100vw - 2 * var(--gutter)));
+  background: var(--bg); border: 1.5px solid var(--line);
+  padding: 10px 16px 12px;
+  opacity: 0; transform: translateY(8px); pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.race.open { opacity: 1; transform: none; pointer-events: auto; }
+.rc-head { display: flex; justify-content: space-between; align-items: center; margin: -2px -6px 6px 0; }
+.rc-title { font-family: var(--sans); font-weight: 600; font-size: 14px; }
+.rc-axis { position: relative; height: 18px; font-size: 9px; color: var(--mute); border-bottom: 1px solid #333; margin-bottom: 8px; }
+.rc-axis span { position: absolute; top: 0; transform: translateX(-50%); }
+.rc-track { position: relative; overflow: hidden; }
+.rc-big {
+  position: absolute; right: 0; bottom: -6px;
+  font-family: var(--sans); font-weight: 700; font-size: 64px; line-height: 1; color: #222;
+  pointer-events: none;
+}
+.rc-row {
+  position: absolute; left: 0; right: 0; top: 0; height: 24px;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s ease;
+}
+.rc-row.out { opacity: 0; }
+.rc-trail {
+  position: absolute; left: 0; top: 11px; height: 0; border-top: 1px dashed #555;
+  transition: width 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.rc-pill {
+  position: absolute; top: 2px; transform: translateX(-4px); display: inline-flex; gap: 6px; align-items: baseline;
+  white-space: nowrap; font-size: 10.5px; line-height: 1; padding: 4px 9px;
+  border: 1px solid #555; border-radius: 999px; color: #777; background: var(--bg);
+  transition: left 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s, border-color 0.3s, background 0.3s;
+}
+.rc-pill b { font-weight: 500; }
+.rc-pill i { font-style: normal; font-size: 9px; color: inherit; opacity: 0.7; }
+.rc-row.now .rc-pill { color: var(--bg); background: var(--fg); border-color: var(--fg); }
+.rc-row.now .rc-trail { border-top: 1px solid var(--fg); }
+.rc-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+.rc-play { margin-right: auto; margin-left: 24px; width: 28px; height: 22px; font-size: 10px; border: 1px solid #555; color: var(--fg); flex: 0 0 auto; }
+.rc-play:hover { border-color: var(--fg); }
+.rc-range { flex: 0 0 auto; -webkit-appearance: none; appearance: none; height: 1.5px; background: var(--line); margin: 0; cursor: pointer; }
+.rc-range::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--fg); cursor: grab; }
+.rc-range::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 1.5px solid var(--fg); cursor: grab; }
+.rc-ticks { position: relative; height: 18px; margin-top: 6px; }
+.rc-ticks button { position: absolute; top: 0; transform: translateX(-50%); font-size: 9px; color: var(--mute); padding: 2px 1px; }
+.rc-ticks button:hover, .rc-ticks button.on { color: var(--fg); }
+@media (max-width: 640px) {
+  .race { bottom: 56px; padding: 8px 10px 10px; }
+  .rc-axis span:nth-child(even), .rc-ticks button:nth-child(even) { visibility: hidden; }
+}
+
 /* themes: the map goes dark, the week's words stay lit */
 .themes { opacity: 0; transition: opacity 0.6s ease 0.15s; pointer-events: none; }
 .themes.on { opacity: 1; pointer-events: auto; }
