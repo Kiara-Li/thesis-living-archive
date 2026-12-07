@@ -40,7 +40,7 @@
     meta: {
       author: 'Kiara Li',
       course: 'BFA Communication Design — Thesis 1, Fall 2026',
-      updated: '12.06',
+      updated: '12.07',
     },
     images: { FAIR },
 
@@ -91,6 +91,7 @@
         w12: ['AI', 'the body', 'meaningless actions', 'teaching', 'stickers'],
         w14: ['small gestures', 'habit', 'AI', 'umwelt', 'stickers', 'data'],
         w15: ['small gestures', 'animals', 'pull to refresh', 'interfaces'],
+        't2-proposal': ['gesture migration', 'animals', 'interfaces', 'paper'],
       },
       related: [
         ['anti-bird spikes', 'human attempts'],
@@ -104,6 +105,7 @@
         ['how pigeons see', 'umwelt'],
         ['pigeons', 'animals'],
         ['small gestures', 'pull to refresh'],
+        ['pull to refresh', 'gesture migration'],
       ],
     },
 
@@ -2586,6 +2588,236 @@ I still want to ask whether this can connect with animals, for example zoo enric
               ],
             },
           ],
+        },
+        {
+          id: 't2-proposal', kind: 'week', label: 'Thesis 2 Proposal',
+          date: '12.07', tag: 'Thesis 2 Proposal',
+          children: [
+            {
+              id: 't2-q1', kind: 'step', label: 'Q1 · Research Topic',
+              text: `The larger area I'm interested in is how actions migrate in interaction design: how gestures we already know from the physical world, like pulling, swiping, and hovering, ended up on screens as everyday user gestures, and how we've adapted to using them there.
+
+The part I want to dig into is what happens if that same kind of migration is based on animals instead: their senses, their movements, and the way they respond to physical objects. What new directions could interaction take from there? And how could those interactions be built with real objects that give real, physical feedback?`,
+            },
+            {
+              id: 't2-q2', kind: 'step', label: 'Q2 · Subtopics',
+              children: [
+                { id: 't2-q2-1', kind: 'step', icon: 'list', label: 'Human Gesture Migration',
+                  sections: [{ title: 'Human gesture migration', items: [
+                    'Where gestures come from: what real-world action each one (pull, swipe, hover, scroll…) originally came from',
+                    'Skeuomorphism: we have "desktop" and "folder" as design language because real desks and real folders existed first',
+                    'How we adapt to these gestures on screen',
+                    'Design intent: who came up with them, and whether they were made for convenience, to be addictive, or to work with algorithms',
+                  ] }] },
+                { id: 't2-q2-2', kind: 'step', icon: 'list', label: 'Body and Perception',
+                  sections: [{ title: 'Body and perception (Umwelt: how other species perceive the world beyond the human point of view)', items: [
+                    'Starting from my pigeon book: humans and pigeons have different body sizes, so they use the same object differently in terms of height, scale, and other physical factors',
+                    'Different senses',
+                    'How different bodies respond to the same physical object',
+                  ] }] },
+                { id: 't2-q2-3', kind: 'step', icon: 'list', label: 'Habit and Learning',
+                  sections: [{ title: 'Habit and learning', items: [
+                    'Unconscious behavior, perception, reactions, and reflexes',
+                    'Active learning vs. passive learning (depending on how an object gets remembered)',
+                  ] }] },
+                { id: 't2-q2-4', kind: 'step', icon: 'list', label: 'Animal Interaction Languages',
+                  sections: [{ title: 'Animal interaction languages', items: [
+                    'Existing pet interactions: videos made for parrots and cats, buttons for dogs to press',
+                    'Stepping outside the human perspective: should a dog even have the concept of a "button"?',
+                    'Only choosing species I can actually test with (for example, not crows)',
+                  ] }] },
+                { id: 't2-q2-5', kind: 'step', icon: 'list', label: 'Everyday Interaction',
+                  sections: [{ title: 'Everyday interaction', items: [
+                    'My connection to daily life: things like climbing stairs or pushing a door',
+                  ] }] },
+                { id: 't2-q2-6', kind: 'step', icon: 'list', label: 'Materials and Form',
+                  sections: [{ title: 'Materials and form', items: [
+                    'Add-on devices that use what people already have (computers, phones)',
+                    'Cheap, easy-to-find materials (cardboard, plastic, maybe eco-friendly materials), without ruling out Arduino',
+                    'Phone sensors (like the gyroscope): building extensions on top of devices we already own instead of introducing entirely new concepts (inspired by Nintendo Labo)',
+                  ] }] },
+              ],
+            },
+            {
+              id: 't2-q3', kind: 'step', icon: 'list', label: 'Q3 · Questions',
+              sections: [{ title: 'Questions', items: [
+                'If we step outside the human perspective: buttons exist because humans have the idea of pressing a button. If we looked at how animals interact with machines from their own point of view, maybe they shouldn\'t have buttons at all. Maybe they\'d have an interaction language that fits their body size and movements better. What would that be?',
+                '"Interface" usually means the interaction between a person and a tool. If we defined interaction from the animal\'s side, on equal terms, what insight could we bring back to the human side?',
+                'What is the real logic behind the screen interactions we use today? We have desktop and folder designs because real desktops and real folders existed. In the same way, maybe swiping down could be moved into the computer environment and actually work there because swiping down already existed as a physical action.',
+                'Who came up with the interaction languages that are popular today? What were they trying to do: make things more convenient, make them addictive, or tie them to algorithms? What role have they played historically? And how do interaction designers judge them?',
+                'This can also get really specific: How far should you have to swipe? What\'s a comfortable range of motion for the human hand? How does that differ from person to person?',
+                'What I hope to learn and get from the audience: a joyful interaction experience; using cheap, easy-to-find materials; building extensions on top of devices people already have, so users can use their imagination and come back with more interesting responses to the topic.',
+              ] }],
+            },
+            {
+              id: 't2-q4', kind: 'step', icon: 'image', label: 'Q4 · Context and References',
+              entries: [
+                { img: ['t2-refs/1-norman'], source: 'Don Norman, "Signifiers, Not Affordances" (2008)', url: 'https://jnd.org/signifiers-not-affordances/',
+                  text: `Norman writes about how people unconsciously read and make sense of the world around them. It's about interaction, but mostly physical interaction, and I find it really interesting that these ideas were already being discussed before screens. I'm using it as one of the anchors for my research.`,
+                  more: { label: 'Image', notes: [{ text: 'jnd.org, Signifiers, not affordances (screenshot)', url: 'https://jnd.org/signifiers-not-affordances/' }] } },
+                { img: ['t2-refs/2-fukasawa'], source: 'Naoto Fukasawa, Wall-Mounted CD Player for MUJI (1999)', url: 'https://www.moma.org/collection/works/94351',
+                  text: `You turn the CD player on by pulling a cord. Fukasawa takes a gesture people already have a habit of doing and uses it in a different product. It's a physical response to gesture migration from outside the interaction design field, and I think that kind of response could even work as an exploration of new interaction forms. I want my project to reach that level: taking habitual actions people barely notice and turning them into a new interaction language, which in a way challenges what kinds of interaction could exist beyond today's screen interfaces. I might run some experiments or make responses to this in my project.`,
+                  more: { label: 'Image', notes: [{ text: 'Victoria and Albert Museum, CD player, Naoto Fukasawa', url: 'https://collections.vam.ac.uk/item/O1227135/cd-player-fukasawa-naoto/' }] } },
+                { img: ['t2-refs/3-drip-music'], source: 'George Brecht, Drip Music (1959), and Fluxus event scores', url: 'https://www.getty.edu/publications/scores/object-index/346/',
+                  text: `Brecht turned dripping water into an instrument, and event scores gave people prompts to go and do something. I'm interested in this as a research method and in how much the audience participates, and I want to respond to it in my own work. Once a piece like this exists, it makes people start reflecting on similar things in their own lives. If I move animal interaction into interfaces, even though the two things seem unrelated, it might make people connect it back to their own lives too.`,
+                  more: { label: 'Image', notes: [{ text: 'Getty Research Institute, The Scores Project, Drip Music (Drip Event)', url: 'https://www.getty.edu/publications/scores/object-index/346/' }] } },
+                { img: ['t2-refs/4-parrot'], source: 'Kleinberger et al., parrot touchscreen study (CHI 2024), and other animal-computer interaction research', url: 'https://news.northeastern.edu/2024/03/20/parrots-playing-tablet-games',
+                  text: `This study stands for a whole set of experiments, like dogs using buttons, where animals use human screens and researchers watch how they interact and how the screen interface could be improved. In this one, pet parrots played a simple tablet game, mostly tapping with their tongues, and the team tested whether Fitts' Law, a formula for human pointing, applies to parrots. I can use this kind of research as a foundation for my experiments. But the direction I want to explore starts from the animal's point of view instead. For example, parrots are good at gripping things tightly with their feet, so one possible interaction could connect sensors to their grip. (This is still a very rough idea.)`,
+                  more: { label: 'Image', notes: [{ text: 'Northeastern Global News, Parrot_1400.jpg', url: 'https://news.northeastern.edu/wp-content/uploads/2024/03/Parrot_1400.jpg' }] } },
+                { img: ['t2-refs/5-labo'], source: 'Nintendo Labo', url: 'https://www.nintendo.com/au/news-and-articles/nintendo-labo-developer-interview-part-2-prototyping-and-development/',
+                  text: `I want to fully reference this form: cheap materials plus an existing device, turned into a new possibility. It opens up a possibility for the audience, and at the same time gives them the chance to respond and make their own new possibilities. It's also really lively and fun.`,
+                  more: { label: 'Image', notes: [{ text: 'Wikimedia Commons, Nintendo Labo construction.jpeg (CC0)', url: 'https://commons.wikimedia.org/wiki/File:Nintendo_Labo_construction.jpeg' }] } },
+                { img: ['t2-refs/6-victor'], source: 'Bret Victor, "A Brief Rant on the Future of Interaction Design" (2011)', url: 'https://worrydream.com/ABriefRantOnTheFutureOfInteractionDesign/',
+                  text: `Victor calls touchscreen interaction "Pictures Under Glass." Its basic gesture is just sliding a finger across a flat surface, which gives up all the tactile richness of using our hands; he calls it "an interaction paradigm of permanent numbness." He sees it as a transitional technology and asks us to start using our hands again. I'm using this as a stand-in for other interesting interaction concepts and things designers have said, like Tristan Harris comparing pulling to refresh your email to playing a slot machine. Borrowing other people's thinking helps me understand the interaction forms we have now, and where there might be room to break through.`,
+                  more: { label: 'Image', notes: [{ text: 'worrydream.com, Hands.jpg', url: 'https://worrydream.com/ABriefRantOnTheFutureOfInteractionDesign/Images/Hands.jpg' }] } },
+              ],
+            },
+            {
+              id: 't2-q5', kind: 'step', label: 'Q5 · What Prototypes 1 and 2 Helped Me Discover',
+              children: [
+                { id: 't2-q5-p1', kind: 'step', label: 'Prototype 1',
+                  blocks: [
+                    { title: 'What I discovered', text: `One moment from the critique really stuck with me. I was asked why people interacting with a screen could stand for people interacting with nature, or with pigeons. That was part of where I went wrong: the form didn't really follow my intention. But it also kept me thinking: why can't it stand for that kind of interaction? What I want to extend is an exploration of interfaces that go beyond ordinary interaction, whether through hand gestures or lifting your head, so that people respond with their whole body. I also keep asking myself why something like this should exist, and what it can and can't stand for.` },
+                    { title: 'What I want to carry forward', text: `I want my final work to still show multiple perspectives, and the interaction languages that grow out of them.` },
+                    { title: "What I'm unsure about", text: `I don't really like Prototype 2. It felt too artsy. I want my design to be more functional, so I want to boldly explore a real possibility, whether it fails or not, and make something users can actually use. Since I haven't made it yet, I don't know whether these new forms of interaction will actually work, for animals or for people, or whether this kind of exploration is valuable.` },
+                  ] },
+                { id: 't2-q5-p2', kind: 'step', label: 'Prototype 2',
+                  blocks: [
+                    { title: 'What I discovered', text: `I think it was a really successful experiment. I used a paper-based form of interaction to tell a story I wanted to tell, and I think it told that story well, which made me really happy. But it also showed me that I didn't really put my own position into the project.` },
+                    { title: 'What I want to carry forward', text: `I want to keep this form: using something made of paper to stand for a kind of digital interaction, and exploring what paper-based interaction can do.` },
+                    { title: "What I'm unsure about", text: `I don't want it to end up feeling like I'm just organizing research. So if I keep going this way, I want to think about what interaction design could look like in the future, which means adding a layer of my own point of view. Right now that point of view is the animal Umwelt direction, but I'm worried that adding it might make things messy. My earlier research direction had really solid research behind it, but if I try to make something nobody has done before, I could easily end up being led by my own assumptions. Still, I think it's worth exploring.` },
+                  ] },
+              ],
+            },
+            {
+              id: 't2-q6', kind: 'step', label: 'Q6 · Why Me',
+              text: `This project has three keywords: interface, simple everyday actions (closer to reactions than to conscious thinking), and multiple species.`,
+              blocks: [
+                { title: 'Everyday actions', text: `I'm someone who really likes finding inspiration in daily life. A lot of my designs start from things I've noticed around me.` },
+                { title: 'Multiple species', text: `I really love pigeons, and animals in general. This part means a lot to me.` },
+                { title: 'Interaction', text: `I want to become an interaction designer; that's the path I want to take. I want to use interaction to get people to engage actively and push toward a conclusion together. Interaction design cares a lot about people's input, whether that's choosing to interact at all or the content users put in, and the final form keeps changing based on it. I find that constant change really interesting. The result isn't something you can predict ahead of time, and it isn't me just broadcasting something one-way. It's more like inviting users to talk about the same topic with me. It's also really functional. So I hope my thesis can point toward a real direction. I don't mean that in a self-satisfied way; I just hope it has some actual value in the real world.` },
+                { title: 'How I work', text: `Starting from my feather project, I've been exploring paper-based interaction. At the Offset Book Fair I learned that, compared to heavy, dense book design, people seem to like paper pieces with little mechanisms and little challenges much more. I think interacting through paper is a form of interaction in itself, and really worth exploring. It's a bit of a shame I didn't realize this in my earlier years. So I hope my final project can combine this kind of paper interaction with screen interaction, so that both produce results through interaction, instead of one being a physical book and the other a screen. Whether it's physical or digital, I want it to do everything it can to respond to, encourage, and meet what users expect.` },
+                { title: 'Games', text: `I love playing games, like on the Nintendo Switch. I really value how much people want things to be fun, and I hope to bring that spirit into my thesis.` },
+              ],
+            },
+            {
+              id: 't2-q7', kind: 'step', label: 'Q7 · What I Can Reach',
+              blocks: [
+                { title: 'Zoos', text: `I really want to look into enrichment at zoos. I'm not sure yet if it will directly shape my project, but I go to different zoos in New York several times a year, so next time I'll pay attention to this, along with things like animals' body sizes.` },
+                { title: "Friends' pets", text: `A lot of my friends have dogs, parrots, and cats. If I go in the animal direction, they can give me real users to test with.` },
+                { title: 'Interaction faculty at my school', text: `We have a lot of great interaction professors, and their classes have given me insights from many different directions: Juliet on microwave interaction; Eric on skeuomorphic interaction design; and Casper on non-places, like airports and gas stations, and the repetitive template landing pages that tech companies use more and more. These keep shaping how I understand interaction.` },
+                { title: 'Harpreet Sareen', text: `He's an Associate Professor of Interaction and Media Design at Parsons and worked on TamagoPhone (ACI 2022), an animal-computer interaction project with Rébecca Kleinberger, the same researcher behind the parrot study in my references. He's someone at my own school I could reach out to.` },
+                { title: 'Talks', text: `There are a lot of related talks and lectures in New York that I can go to.` },
+                { title: 'Archives and libraries', text: `This direction is fairly new, but for the history of how actions have migrated and changed, I can draw on research in psychology and movement studies, as well as historical design inventions. New York has a lot of archives, and The New School library is also available to me.` },
+              ],
+              links: [
+                { label: 'Harpreet Sareen · The New School', url: 'https://www.newschool.edu/parsons/faculty/harpreet-sareen' },
+                { label: 'TamagoPhone (ACI 2022)', url: 'https://hdl.handle.net/1721.1/150346' },
+              ],
+            },
+            {
+              id: 't2-q8', kind: 'step', label: 'Q8 · Communication Design as a Lens',
+              text: `Even though I hope this object can actually be used with animals, so that people can attach it and really interact with the animals they live with, the people coming to see the exhibition are humans, not animals. So communication design plays two roles in this project.
+
+The first is translation, which is exactly what my paper phone did. For people who come to see the project to walk away with fresh insights, those insights have to come through visual presentation and visual guidance. I'll use traditional graphic design and layout to explain my ideas clearly, while bringing in what I know about interaction design.
+
+The second is that the process of translating is research in itself. To lay out the seven layers of my paper phone, I first had to figure out where each gesture came from: what came right before pull-to-refresh, and what came before that. The window shade, the fire alarm pull lever, the medieval scroll — I only found those while I was laying the piece out. In the same way, designing interaction cues for an unfamiliar body will force me to understand that body first. So I'm not finishing the research and then wrapping it in design; I'm researching by making.
+
+Branding or motion graphics feel more like add-ons than the main part. If I do make motion graphics, ideally they'd be part of the work itself and also help promote it. What can really test my topic is building extensions on top of my phone.
+
+Overall, this isn't a project that relies purely on visual direction or visual experiments. It's closer to a functional design language, and the design is there to explain my concept clearly.`,
+            },
+            {
+              id: 't2-q9', kind: 'step', label: 'Q9 · Two Ways Prototype 2 Could Develop',
+              children: [
+                { id: 't2-q9-d1', kind: 'step', label: 'Direction 1',
+                  text: `Following a suggestion I got from Pascal, I could make many more pieces like this and explore how gestures have changed over time in interaction design. This would give me some pretty clear insights. For example: why did we choose these particular gestures in the first place? Why did these gestures win out over others? I could look at that from the angle of capital, human psychology, or how people adapt, and I think a lot of interesting directions would come out of it.` },
+                { id: 't2-q9-d2', kind: 'step', label: 'Direction 2',
+                  text: `Prototype 2 used a really cheap material, paper, to create a machine-like form of interaction. I really want to keep exploring that: using paper mechanisms, watching how people respond when they pull or move them, and studying how people see these objects. I think this connects to curiosity, that feeling of "I want to try it, I want to pull it, I want to make it move."` },
+              ],
+            },
+            {
+              id: 't2-q10', kind: 'step', label: 'Q10 · Audience',
+              text: `My audience is pretty broad. Anyone who wants to play and interact is invited. The clearest picture I have is a family at a science museum: parents bringing their kid, and their dog, who might even be there that day. I'll also focus on people who have cats, dogs, parrots, or other birds at home. They might benefit from it directly, because in a way this is also a kind of product design. Other people can still take something away from it too. It'll be presented in a bright, colorful way, so it can bring a little bit of relief to people's busy lives.`,
+            },
+            {
+              id: 't2-q11', kind: 'step', label: 'Q11 · Impact',
+              text: `It's not meant to be a heavy realization. I really want the whole project to feel like playing with Nintendo Labo: something joyful that offers people a "what if" perspective.`,
+              blocks: [
+                { title: 'First', text: `When people see my project, I hope they realize that the gestures we use — refreshing a webpage, and even interacting with LLMs now, whether by typing or speaking — were already being used long before. Refreshing, swiping, hovering: they all come from somewhere. I want to bring that whole story to people. I think for most people, interacting with a screen doesn't feel like something worth thinking about (and I don't think that's just my ego talking). It's basically interacting with a sheet of glass. Screens give us a huge amount of freedom, almost like magic, but physically they let us do very little. The magic happens behind glass, and the glass itself never changes shape. So I want to show people that the decisions behind this unchanging thing actually came from our interactions with real objects, and that this could even lead us to imagine what we might see once we move beyond this kind of technology.` },
+                { title: 'Second', text: `I hope people realize that everything we have now is designed around humans. If we design for animals, we can't just copy human dimensions. Through my project, people can clearly feel that we can't simply copy human things, and we can't simply copy animal things either. If we really understand why a screen is a screen and why a computer looks the way it does, we find a whole logic and story behind it. So maybe that's how we could design interactions for animals too.` },
+                { title: 'The most direct benefit', text: `I hope I can use cheap materials, eco-friendly materials, or even reused materials, together with technology we already have, like the gyroscope, to create new opportunities for interaction. I'm not trying to build a new program, just make use of what's already there. These could be new ways for pet owners and their pets to interact, or something just for the pets or other animals. I think that alone is already the impact of this work. At the same time, it invites people to think from the perspective of different species, and to see humans' place in the world, and our ecological niche, on more equal terms.` },
+              ],
+            },
+            {
+              id: 't2-q12', kind: 'step', label: 'Q12 · How the Work Circulates',
+              blocks: [
+                { title: 'Where', text: `In a way this is a product design exploration. I'd love for it to show up in places like the hands-on science museums in Japan where you can touch and try everything, a children's science museum, or a zoo: educational institutions people already trust. I hope it can bring those places a new perspective and more fun forms of interaction.` },
+                { title: 'What it looks like', text: `Some places have a table where kids can smell different scents. In the same way, a science museum or children's science museum could have a table with little pull-out mechanisms to play with, plus some cardboard pieces, which are also part of my interaction design. If people want, they can take one home, connect it to their phone or computer, and it turns into something like a little robot, a new form of interaction. That's also my concept: using really simple things, plus the capabilities phones already have, to make a small object people can use in their everyday lives.` },
+                { title: 'How people find it', text: `People would come across it while they're out learning about science without any specific goal, the way you'd stumble onto a fun little station. If I made a user profile, the first one I'd picture is a family: parents bringing their kid, and their dog, who might even be there that day. The kid and parents finish building the device together. It's a really family-friendly project.` },
+              ],
+            },
+            {
+              id: 't2-q13', kind: 'step', label: 'Q13 · My Position as a Designer',
+              text: `My position is this: we humans got to the interaction forms we have today because of the experience we built up interacting with physical objects. We turned that experience into a language, and that language shaped the way we interact now. If we extend that forward into the future, I believe we can do much more than the screen.
+
+The way interaction works now is also because humans are the ones standing in this position. But if we think about how animals interact with equipment, machines, and tools, and answer the question of what an interface is from their point of view, we could see a much richer, more colorful range of final forms. I want to open up that kind of direction for people, and show that future interaction can be built much more on imagination.
+
+I think we're in exactly that moment right now. We're moving away from the screen, toward VR, toward the future, and I think everything about interaction might get redefined. In this moment, I want to remind people that we're not the only ones who exist in this world; there are animals and other living things too. So through this project, I want people to really think about what interaction is, and to explore our future in a positive, optimistic, joyful way: a future that doesn't only include humans.`,
+            },
+            {
+              id: 't2-q14', kind: 'step', label: 'Q14 · One Small Thing to Test',
+              text: `I want to look into the phone's gyroscope and the other sensors and ports I could use. Nintendo Switch, for example, uses sensors built into its controllers to recognize what you're doing when you attach something to it. I want to see what phones, computers, and other products I already have on hand can do in this direction. I also want to check whether anyone has already made a similar product.`,
+              children: [
+                { id: 't2-q14-labo', kind: 'step', label: 'Nintendo Labo',
+                  text: `The right Joy-Con has an IR Motion Camera. Strips of reflective tape on the cardboard (for example, behind each piano key) move when you press, and the camera reads that movement. The Joy-Cons also have gyroscopes and accelerometers for motion, and HD Rumble that can make a cardboard car move. The cardboard itself only carries the reflective stickers.`,
+                  links: [
+                    { label: 'TechCrunch', url: 'https://techcrunch.com/2018/02/01/i-spent-the-morning-playing-with-the-nintendo-labo' },
+                    { label: 'Interesting Engineering', url: 'https://interestingengineering.com/innovation/nintendos-new-labo-lets-you-build-cardboard-toys-for-the-switch' },
+                    { label: 'Nintendo developer interview', url: 'https://www.nintendo.com/au/news-and-articles/nintendo-labo-developer-interview-part-2-prototyping-and-development/' },
+                  ] },
+                { id: 't2-q14-cardboard', kind: 'step', label: 'Google Cardboard (2014)',
+                  text: `A fold-out cardboard viewer you slide a phone into. It uses the phone's own sensors to track head movement, so cheap material plus a device people already own becomes a VR headset.`,
+                  links: [
+                    { label: 'Google Developers', url: 'https://developers.google.com/vr/discover/cardboard' },
+                    { label: 'Wikipedia', url: 'https://en.wikipedia.org/wiki/Google_Cardboard' },
+                  ] },
+              ],
+            },
+            {
+              id: 't2-q15', kind: 'step', label: 'Q15 · Professional Future',
+              text: `This part feels really clear to me. I want to work in design, and I want to become a PM in the future, which I think comes through in my application statements too. So I want to see how people respond to interaction design that keeps changing, and how a design decision ends up shaping their own decisions. In that sense, this project is an experiment for me.
+
+If I go on to study design engineering or interaction design, I also think I need to get my hands on physical things. Once it's made, this project will sit somewhere between product design and graphic or communication design. It gives me a platform to put my own ideas out there.`,
+            },
+          ],
+        },
+        {
+          id: 't2-schedule', kind: 'week', label: 'Spring 2027 Schedule',
+          date: '12.07', tag: 'Thesis 2 Proposal', icon: 'list',
+          text: `The first thing I'll do in January is a cardboard + phone test of what the built-in sensors can detect through paper. This is a first draft and will change as the work develops.`,
+          table: {
+            head: ['When', 'Course session', 'Phase', 'My plan'],
+            rows: [
+              ['Dec 12 – Jan 4', 'Winter break', 'Research', 'Read the TamagoPhone paper; list 10–20 gestures to trace; ask friends with dogs, cats, and parrots if I can visit'],
+              ['Week of Jan 5', '—', 'Test', 'First thing: cardboard + phone sensor test — what can the gyroscope, accelerometer, camera, and mic pick up through paper?'],
+              ['Jan 12 – 21', '—', 'Research', "Watch and film friends' pets; note each species' body actions; reach out to Harpreet Sareen"],
+              ['Jan 22 (Wk 1)', 'Kickoff', 'Share', 'Show the sensor test and pet observations; pick 2–3 species'],
+              ['Jan 29 (Wk 2)', 'Iteration', 'Make', 'Expand the gesture history: new paper mechanisms for more gestures'],
+              ['Feb 5 (Wk 3)', 'Iteration', 'Make + Test', "First animal interaction prototype (cardboard + phone) for one species; test with a friend's pet"],
+              ['Feb 12 (Wk 4)', 'Thesis Exchange', 'Share', 'Share the first tests and collect feedback'],
+              ['Feb 19 (Wk 5)', 'Iteration', 'Revise + Test', 'Revise; add a second species; test the human version (people using animal gestures)'],
+              ['Feb 26 (Wk 6)', 'Iteration', 'Make + Test', 'Take-home cardboard kit: dielines and printed cues; test with friends and families'],
+              ['Mar 5 (Wk 7)', 'Iteration', 'Revise', 'Visual system, the translation layer, and the layout of the science-museum-style table'],
+              ['Mar 12 (Wk 8)', 'Final due, dry submission', 'Share', 'Submit the full set'],
+              ['Mar 13 – 25', 'Spring break', 'Revise', 'Fix what the dry submission showed; document everything'],
+              ['Mar 26 (Wk 9)', 'Final catalog submission', 'Share', 'Photos and writing for the catalog'],
+              ['Apr 2 – 9 (Wk 10–11)', 'Presentations', 'Share', 'Present; try one public test in a hands-on setting if possible'],
+              ['Apr 16 (Wk 12)', 'Final reviews with guest critics', 'Share', 'Final review'],
+              ['Apr 23 (Wk 13)', 'Thesis Fair', 'Share', 'The table: mechanisms to play with, kits to take home'],
+              ['Apr 30 – May 7 (Wk 14–15)', 'Professional Practice', 'Share', 'Portfolio pages and documentation'],
+            ],
+          },
         },
 
       ],
