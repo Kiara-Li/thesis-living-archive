@@ -2868,6 +2868,39 @@ If I go on to study design engineering or interaction design, I also think I nee
                     'How have animals used interfaces in history? Does it count as altruism?',
                   ] }],
                 },
+                {
+                  id: 't1-final-all', kind: 'step', icon: 'list', label: 'Notes for Everyone',
+                  // written by Claude at Kiara's request: the general points from the crit recording, paraphrased, no other projects
+                  sections: [
+                    { title: 'Iterate', items: [
+                      'After the break, redesign the same spread every day. Aim for around 30 versions.',
+                      'Keep the font and the content the same and only change the layout, so each version teaches you something.',
+                      'Accessible and minimal does not have to mean boring. Look for constraints inside your own topic that make it exciting and still readable.',
+                    ] },
+                    { title: 'When it feels flat', items: [
+                      'Borrow a metaphor or an analogy from something unrelated.',
+                      'Change the place you work in. Your brain works differently in a different context.',
+                      'Start from a form or a way of making (by hand, ceramics, anything) and see how your topic fits into it.',
+                    ] },
+                    { title: 'Position', items: [
+                      '“I want to explore…” is a researcher’s position. A position also says why you care about the topic and why the conversation matters.',
+                      'Ask yourself: would I still do this work if school didn’t ask for it?',
+                    ] },
+                    { title: 'Over the break', items: [
+                      'Take two weeks off first.',
+                      'Then decide the first thing you want to do when you come back.',
+                    ] },
+                    { title: 'Translation', items: [
+                      'Communication design is good at translation: taking an experience that only happens in one room and turning it into something that can travel to people anywhere.',
+                      'Think about how the work can go beyond the one object made for thesis: a series, an edition, something that keeps living after.',
+                    ] },
+                    { title: 'Presenting', items: [
+                      'If you use a template, change everything that isn’t yours, like wrong titles and dates.',
+                      'Don’t put paragraphs on slides that you are going to say out loud anyway.',
+                      'Be very precise with language.',
+                    ] },
+                  ],
+                },
               ],
             },
           ],
