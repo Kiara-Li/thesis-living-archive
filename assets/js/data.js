@@ -2869,8 +2869,9 @@ If I go on to study design engineering or interaction design, I also think I nee
                   ] }],
                 },
                 {
-                  id: 't1-final-all', kind: 'step', icon: 'list', label: 'Notes for Everyone',
-                  // written by Claude at Kiara's request: the general points from the crit recording, paraphrased, no other projects
+                  id: 't1-final-all', kind: 'step', icon: 'list', label: 'Learning from Everyone’s Crit',
+                  title: 'What I can learn from the feedback to everyone',
+                  // written by Claude at Kiara's request: feedback given to everyone (and to other projects), turned into general points, no project details
                   sections: [
                     { title: 'Iterate', items: [
                       'After the break, redesign the same spread every day. Aim for around 30 versions.',
@@ -2893,6 +2894,12 @@ If I go on to study design engineering or interaction design, I also think I nee
                     { title: 'Translation', items: [
                       'Communication design is good at translation: taking an experience that only happens in one room and turning it into something that can travel to people anywhere.',
                       'Think about how the work can go beyond the one object made for thesis: a series, an edition, something that keeps living after.',
+                    ] },
+                    { title: 'From feedback to other projects', items: [
+                      'Make a big, abstract idea felt by starting from something people feel in their daily life, then go up layer by layer to the big idea.',
+                      'If one form already started good conversations, ask yourself why you are leaving it before you move on.',
+                      'Use the access only you have: a place, people, or material no one else in the room can reach.',
+                      'Look at past students’ thesis work as references.',
                     ] },
                     { title: 'Presenting', items: [
                       'If you use a template, change everything that isn’t yours, like wrong titles and dates.',
