@@ -40,7 +40,7 @@
     meta: {
       author: 'Kiara Li',
       course: 'BFA Communication Design — Thesis 1, Fall 2026',
-      updated: '12.07',
+      updated: '12.11',
     },
     images: { FAIR },
 
@@ -92,6 +92,7 @@
         w14: ['small gestures', 'habit', 'AI', 'umwelt', 'stickers', 'data'],
         w15: ['small gestures', 'animals', 'pull to refresh', 'interfaces'],
         't2-proposal': ['gesture migration', 'animals', 'interfaces', 'paper'],
+        't1-final': ['animals', 'interfaces', 'paper'],
       },
       related: [
         ['anti-bird spikes', 'human attempts'],
@@ -2819,7 +2820,12 @@ If I go on to study design engineering or interaction design, I also think I nee
             ],
           },
         },
-
+        {
+          id: 't1-final', kind: 'week', label: 'Final Presentation',
+          date: '12.11', tag: 'Thesis 1 Final Presentation',
+          embed: 'https://kiara-li.github.io/prototype1/thesis1/#cover',
+          links: [{ label: 'Thesis 1 Final Presentation', url: 'https://kiara-li.github.io/prototype1/thesis1/#cover' }],
+        },
       ],
     },
   };
