@@ -2821,10 +2821,32 @@ If I go on to study design engineering or interaction design, I also think I nee
           },
         },
         {
-          id: 't1-final', kind: 'week', label: 'Final Presentation',
-          date: '12.11', tag: 'Thesis 1 Final Presentation',
-          embed: 'https://kiara-li.github.io/prototype1/thesis1/#cover',
-          links: [{ label: 'Thesis 1 Final Presentation', url: 'https://kiara-li.github.io/prototype1/thesis1/#cover' }],
+          id: 't1-final', kind: 'week', label: 'See You in Spring',
+          date: '12.11', tag: 'Thesis 1 Final',
+          children: [
+            {
+              id: 't1-final-pres', kind: 'step', label: 'Final Presentation',
+              embed: 'https://kiara-li.github.io/prototype1/thesis1/#cover',
+              links: [{ label: 'Thesis 1 Final Presentation', url: 'https://kiara-li.github.io/prototype1/thesis1/#cover' }],
+              children: [
+                {
+                  id: 't1-final-notes', kind: 'step', icon: 'image', label: 'Notes from Everyone',
+                  entries: [
+                    { img: ['final-notes/note-1'], about: 'Kiara ♡♡ Seeing the connections your board game created for me was really engaging. I hope you push it further. Also digital → analog omg!!!' },
+                    { img: ['final-notes/note-2'], about: 'I really like how diverse your projects are. I feel like you can also incorporate this element into your thesis! Have different kinds of things into 1.' },
+                    { img: ['final-notes/note-3'], about: "Really love how consistent your thoughts and workflows during the whole Thesis 1. I really love how you involve so many ways of interactions, website, card games, warning posters and scrolling paper installation, creating something that's playful is really great." },
+                    { img: ['final-notes/note-4'], about: 'I really loved all your interactive experiments that conform your work. Look into: A Cyborg Manifesto by Donna Haraway. Explores the relationship between human & tech and human & animal.' },
+                    { img: ['final-notes/note-5'], about: 'Seeing a live interaction of people/audience interactions w/ your work in a physical space could also be interesting to see alongside the digital you want to create.' },
+                    { img: ['final-notes/note-6'], about: 'I would love to see more variation of pigeon feather you did! If you are planning to continue to work on other animal related, I would love to see more of like feather thing that you did!' },
+                    { img: ['final-notes/note-7'], about: 'Kiara — Look into animal communication experiments/technologies (buttons, sounds, physical reactions).' },
+                    { img: ['final-notes/note-8'], about: 'Kiara — In January I would try out motion capture? or space projection mapping. Think about common actions through different species.' },
+                    { img: ['final-notes/note-9'], about: "I love your phone reload thing it's so cool! I can't wait to see what you do next with animals." },
+                    { img: ['final-notes/note-10'], about: 'Kiara — Decide on what the processes that animals do that helps us interact with them (dogs → lick to show love?) like how can you reach them.' },
+                  ],
+                },
+              ],
+            },
+          ],
         },
       ],
     },
