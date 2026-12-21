@@ -2923,6 +2923,9 @@ If I go on to study design engineering or interaction design, I also think I nee
               id: 'winter-show', kind: 'step', label: 'ITP/IMA Winter Show',
               title: 'NYU ITP/IMA Winter Show 2026',
               links: [{ label: 'ITP/IMA Winter Show 2026', url: 'https://itp.nyu.edu/shows/winter2026/' }],
+              entries: [
+                { img: ['winter-show/00-poster'], source: 'Winter Show 2026 poster, NYU ITP/IMA', url: 'https://itp.nyu.edu/shows/winter2026/' },
+              ],
               children: [
                 {
                   id: 'ws-fate', kind: 'step', icon: 'image', label: 'Fate in Hand',
