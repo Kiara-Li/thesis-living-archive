@@ -7,10 +7,6 @@
     Race.mount(el, { rows: 15, rowH: 24, free: 150, onStep(i) {} })
 */
 window.Race = (() => {
-  // the plain CSS colour names, for the themes that keep coming back
-  const COLORS = ['fuchsia', 'aqua', 'yellow', 'lime', 'red', 'orange', 'dodgerblue', 'violet'];
-  const KEEP = 3; // weeks a theme needs to get its own colour
-
   function setup() {
     const A = window.ARCHIVE;
     const TH = A.themes || { weeks: {} };
@@ -18,13 +14,7 @@ window.Race = (() => {
     const weeks = A.root.children
       .map((w, i) => ({ id: w.id, num: String(i + 1).padStart(2, '0'), list: TH.weeks[w.id] || [] }))
       .filter((w) => w.list.length);
-    const total = new Map();
-    weeks.forEach((w) => w.list.forEach((t) => total.set(t, (total.get(t) || 0) + 1)));
-    const color = new Map();
-    [...total].filter(([, n]) => n >= KEEP)
-      .sort((a, b) => b[1] - a[1])
-      .forEach(([t], k) => color.set(t, COLORS[k % COLORS.length]));
-    return { weeks, color };
+    return weeks;
   }
 
   function stand(weeks, i) {
@@ -42,7 +32,7 @@ window.Race = (() => {
     const ROWS = opts.rows || 15;
     const ROW = opts.rowH || 24;
     const FREE = opts.free || 150;
-    const { weeks, color } = setup();
+    const weeks = setup();
     const n = weeks.length;
     let at = -1;
     let timer = null;
@@ -93,7 +83,6 @@ window.Race = (() => {
           row.dataset.t = r.t;
           row.innerHTML = '<span class="rc-trail"></span><span class="rc-pill"></span>';
           row.querySelector('.rc-pill').textContent = r.t;
-          if (color.has(r.t)) { row.classList.add('hue'); row.style.setProperty('--hue', color.get(r.t)); }
           row.style.transform = `translateY(${ROWS * ROW}px)`;
           track.appendChild(row);
           void row.offsetWidth;
