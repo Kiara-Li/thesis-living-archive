@@ -40,7 +40,7 @@
     meta: {
       author: 'Kiara Li',
       course: 'BFA Communication Design — Thesis 1, Fall 2026',
-      updated: '12.11',
+      updated: '12.21',
     },
     images: { FAIR },
 
@@ -93,6 +93,7 @@
         w15: ['small gestures', 'animals', 'pull to refresh', 'interfaces'],
         't2-proposal': ['gesture migration', 'animals', 'interfaces', 'paper'],
         't1-final': ['animals', 'interfaces', 'paper'],
+        'winter-break': ['gesture', 'game', 'light and music', 'drawing'],
       },
       related: [
         ['anti-bird spikes', 'human attempts'],
@@ -2907,6 +2908,126 @@ If I go on to study design engineering or interaction design, I also think I nee
                       'Be very precise with language.',
                     ] },
                   ],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          // not a class week: things I collected over the winter break
+          id: 'winter-break', kind: 'week', label: 'Winter Break',
+          date: '12.19', tag: 'Inspiration',
+          children: [
+            {
+              // translated from Kiara's notes (Chinese); titles and makers from the show's project list
+              id: 'winter-show', kind: 'step', label: 'ITP/IMA Winter Show',
+              title: 'NYU ITP/IMA Winter Show 2026',
+              links: [{ label: 'ITP/IMA Winter Show 2026', url: 'https://itp.nyu.edu/shows/winter2026/' }],
+              children: [
+                {
+                  id: 'ws-fate', kind: 'step', icon: 'image', label: 'Fate in Hand',
+                  text: `You wear a glove and make hand gestures, like the ones for fortune-telling, and the screen behind you brings up this chart. I think it is roughly about reading your luck.
+
+I'm keeping this one mainly because the technique is interesting. You make an ordinary gesture, something very touchable and real, and the screen behind you changes. It goes from something real to how the information is shown. I think it's an interesting way to interact.`,
+                  images: ['winter-show/01-fate-a', 'winter-show/01-fate-b', 'winter-show/01-fate-c'],
+                  links: [{ label: 'Fate in Hand, Xiaoyuan Chen', url: 'https://itp.nyu.edu/shows/winter2026/projects/#12672-fate-in-hand' }],
+                },
+                {
+                  id: 'ws-meal', kind: 'step', icon: 'image', label: 'Shared Meal',
+                  text: `People draw something, it gets scanned, and then it is projected onto the table. I think it uses Arduino.
+
+The theme is interesting too. It asks people to share a food that is memorable to them. Drawing is a good medium because everyone can join in, and a lot of people really were playing with it, so I think the project works. It puts nice things together: drawing, talking to each other, sharing food. It's a very cute project.
+
+I like the technique: Arduino, a projector, and letting the audience make something on the spot, even with just pen and paper. They could even take something away. It doesn't feel especially hard to make, and it has a lot of potential.`,
+                  images: ['winter-show/02-meal'],
+                  links: [{ label: 'Shared Meal, Cola Shi', url: 'https://itp.nyu.edu/shows/winter2026/projects/#12789-shared-meal' }],
+                },
+                {
+                  id: 'ws-shark', kind: 'step', icon: 'image', label: 'Flying Shark',
+                  text: `It's basically a balloon, probably connected to an Arduino board. People can control the shark and it goes all over the venue.
+
+I think it's a very humorous way to do a project. In a show it really catches your eye. It made me think of those Hollywood killer shark movies, even though that isn't its theme. And it can fly right over the visitors' heads. This kind of form would be fun to explore.`,
+                  images: ['winter-show/03-shark-a', 'winter-show/03-shark-b'],
+                  links: [{ label: 'Flying Shark, Yulan Shen', url: 'https://itp.nyu.edu/shows/winter2026/projects/#12750-flying-shark' }],
+                },
+                {
+                  id: 'ws-lux', kind: 'step', icon: 'image', label: 'LUX-13',
+                  text: `Of everything I saw at this show, this was the most functional. Wherever the light hits, it makes a sound, and the sounds are different, so you can use light to DJ.
+
+It combines the maker's own passion for music with a really good use of light. I don't see light and music together very often in creative work. The materials are cheap and light and easy to carry, so you could put it on your back, go anywhere and perform.
+
+This may not even be the final form of the idea. If you keep pushing it, I think there would be a lot of interesting ideas. Technically it looks complicated, but it uses something that receives light, which reminded me of the Raspberry Pi elective I took. We touched on this a little.`,
+                  images: ['winter-show/04-lux'],
+                  links: [{ label: 'LUX-13, Oliver Huang and Emmanuel Marquet Melis', url: 'https://itp.nyu.edu/shows/winter2026/projects/#12753-lux-13' }],
+                },
+                {
+                  id: 'ws-music', kind: 'step', icon: 'image', label: 'Music = Dance = Music',
+                  text: `It's a little rough, but I really like the concept. It might be the closest one to the direction I'm exploring now.
+
+It uses the gyroscope in the Nintendo Switch controller. You wave it up and down to control the light and make visual effects. It's quite simple. But they had a DJ playing music there, and a lot of people together made this strange dance, so it's called Music = Dance = Music.
+
+The device and the theme they want to express are not that easy to get. But I like how it can bring up the mood of the whole room, and how it takes a technology that already exists and builds on it.`,
+                  images: ['winter-show/05-music-dance'],
+                },
+                {
+                  id: 'ws-birdcall', kind: 'step', icon: 'image', label: 'BirdCall',
+                  text: `You get a phone call, and the call is from a bird somewhere in the world at that moment. Then it prints a piece of paper that tells you which bird called you.
+
+The way it's made is a bit rough, but I really like the theme. When I was there, the printer kept spitting out paper, which doesn't really fit an environmental point of view. There may be a better way to show the theme. But I love birdwatching, so getting a call from a bird is fun to me.
+
+It borrows an old telephone. We can also use something that really exists in life, or an old object, and make it part of the interaction in a work, even if it never had that function before.`,
+                  images: ['winter-show/06-birdcall'],
+                  links: [{ label: 'BirdCall: It’s Always Dawning Somewhere, Sofia Bernasconi Le Roy', url: 'https://itp.nyu.edu/shows/winter2026/projects/#12604-birdcall' }],
+                },
+                {
+                  id: 'ws-eyedropper', kind: 'step', icon: 'image', label: 'Eyedropper Tool',
+                  text: `It touches a real object and picks up its color, like the eyedropper tool, and then you can paint with it straight onto the canvas.
+
+I think this concept is quite powerful and could do more. The way it is now is already good, and cute. Technically it probably isn't that hard. Later I also saw people do this with the camera built into a computer, to check colors. I think more and more people will do this kind of thing. Maybe I can do a similar small experiment.`,
+                  images: ['winter-show/07-eyedropper'],
+                  links: [{ label: 'Eyedropper Tool, Madeleine Andersen', url: 'https://itp.nyu.edu/shows/winter2026/projects/#12685-eyedropper-tool' }],
+                },
+                {
+                  id: 'ws-nature', kind: 'step', icon: 'image', label: 'Human Nature',
+                  text: `This one doesn't rely on an external device. It's about the same as the pigeon website I made before: p5.js and hand gestures. You use them to grow a farm.
+
+I think choosing farming for the game has potential. If Stardew Valley made a VR version, a lot of people would probably play it.`,
+                  images: ['winter-show/08-human-nature'],
+                  links: [{ label: 'Human Nature, Samuel Oge', url: 'https://itp.nyu.edu/shows/winter2026/projects/#12809-human-nature' }],
+                },
+                {
+                  id: 'ws-draw', kind: 'step', icon: 'image', label: 'Draw (Literally) Anything',
+                  text: `It won the MoMA x Anthropic competition. It's purely software, and it's really fun. It's a game where kids draw whatever they want and use their imagination to solve problems. The style fits the reason it was designed.
+
+I drew an elephant, a cat and so on, and it really recognized them. I was surprised by how open it is. It really can encourage kids to use their odd ideas to solve problems. I think it's a very mature project.`,
+                  images: ['winter-show/09-draw-a', 'winter-show/09-draw-b', 'winter-show/09-draw-c'],
+                  links: [{ label: 'Draw (Literally) Anything, Kiha Ahn', url: 'https://drawliterallyanything.com' }],
+                },
+                {
+                  id: 'ws-endless', kind: 'step', icon: 'image', label: 'My Endless New York',
+                  text: `It's a bit like an illustration project. First you pick a few cards. Then you use a flashlight to search a dark map for the characters you just picked.
+
+I think it combines real life and the game really well. It's a good way to guide people in.`,
+                  images: ['winter-show/10-endless-ny'],
+                  links: [{ label: 'My Endless New York, Riya Lalchandani', url: 'https://itp.nyu.edu/shows/winter2026/projects/#12749-my-endless-new-york' }],
+                },
+                {
+                  id: 'ws-wrong', kind: 'step', icon: 'image', label: 'Wrong Number',
+                  text: `This one isn't really about the project. It's more of a general thing I noticed about curating.
+
+When I was there, a kid was having a great time with it. It may not be what they intended, but the table is very low, exactly the height of a child, so the kid could really touch it. The dad was kneeling on the carpet, and the kid was excited, playing with the phone. I don't think it was made for children.
+
+The other works were on tall tables. We might not notice, but for kids at a show like this, especially if you do one in a museum, you have to think about their height. Can your audience physically reach it?`,
+                  images: ['winter-show/11-wrong-number'],
+                  links: [{ label: 'Wrong Number, Chenyue Zhuang and Serena Liu', url: 'https://itp.nyu.edu/shows/winter2026/projects/#12720-wrong-number' }],
+                },
+                {
+                  id: 'ws-maestro', kind: 'step', icon: 'image', label: 'Maestro of New York',
+                  text: `My biggest thought after seeing this is that I could also do some laser cutting, something with wood, because it looks really beautiful. If I engrave graphic design on wood and then piece it together and glue it, it would probably look very clean.
+
+It's like being a conductor. You wave the baton and the city slowly lights up. The concept is quite simple, but the effect is really great. It feels like a fairy tale, and the audience gets to really experience it.`,
+                  images: ['winter-show/12-maestro'],
+                  links: [{ label: 'Maestro of New York, Doha Lee', url: 'https://itp.nyu.edu/shows/winter2026/projects/#12705-maestro-of-new-york' }],
                 },
               ],
             },
